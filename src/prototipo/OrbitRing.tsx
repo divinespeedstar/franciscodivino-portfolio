@@ -3,13 +3,14 @@ import { RefObject, useEffect, useMemo, useRef } from "react";
 import { stickers } from "./data";
 
 type Props = {
-  /** 0 no topo do hero, 1 quando o hero sai da tela. */
+  /** 0 no topo, 1 quando o anel termina de ser sugado para dentro do painel. */
   progress: MotionValue<number>;
   /** Área que aceita arrastar para girar o anel. */
   dragArea: RefObject<HTMLElement>;
 };
 
 const TAU = Math.PI * 2;
+const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
 /**
  * Anel orbital de adesivos em 2.5D, inspirado no hero da Ardot (Tencent).
@@ -47,14 +48,20 @@ export function OrbitRing({ progress, dragArea }: Props) {
     const p = reduceMotion ? 0 : Math.min(1, Math.max(0, progress.get()));
     const count = items.length;
 
-    const radiusX = mobile ? width * 0.5 : Math.min(width * 0.43, 660);
-    // Ao rolar, o anel "deita" (raio vertical encolhe) e cai para baixo.
-    const radiusY = (mobile ? height * 0.39 : height * 0.45) * (1 - 0.6 * p);
-    const size = mobile ? 78 : width < 1024 ? 104 : 132;
-    const drop = p * height * 0.34;
+    // Duas fases na rolagem do topo:
+    // 0 → 0,45: o anel "deita" (raio vertical encolhe) enquanto o texto sai;
+    // 0,45 → 1: redemoinho — o anel encolhe para o centro, onde o painel da
+    // Peixaria nasce, e os adesivos somem dentro dele.
+    const deitar = Math.min(1, p / 0.45);
+    const sugar = easeInOut(Math.max(0, (p - 0.45) / 0.55));
+    const encolher = 1 - 0.94 * sugar;
+
+    const radiusX = (mobile ? width * 0.5 : Math.min(width * 0.43, 660)) * encolher;
+    const radiusY = (mobile ? height * 0.39 : height * 0.43) * (1 - 0.55 * deitar) * encolher;
+    const size = mobile ? 84 : width < 1024 ? 116 : 148;
     // Fade por item, não no contêiner: opacidade no pai criaria um contexto de
     // empilhamento e os adesivos não conseguiriam passar na frente do título.
-    const fade = String(1 - Math.max(0, p - 0.6) / 0.4);
+    const fade = String(Math.min(1, Math.max(0, (1 - p) / 0.22)));
 
     for (let index = 0; index < count; index += 1) {
       const element = itemRefs.current[index];
@@ -64,8 +71,8 @@ export function OrbitRing({ progress, dragArea }: Props) {
       const sin = Math.sin(theta);
       const depth = Math.cos(theta); // 1 = frente (embaixo), -1 = fundo (em cima)
       const x = radiusX * sin + s.pointerShift * (0.6 + 0.4 * depth);
-      const y = radiusY * depth + drop;
-      const scale = (0.52 + 0.58 * ((depth + 1) / 2)) * (1 + 0.35 * p);
+      const y = radiusY * depth;
+      const scale = (0.52 + 0.58 * ((depth + 1) / 2)) * (1 - 0.7 * sugar);
       const tilt = sin * 10;
 
       element.style.width = `${size}px`;
@@ -162,10 +169,13 @@ export function OrbitRing({ progress, dragArea }: Props) {
     if (reduceMotion || !s.visible) return;
     const dt = Math.min(delta, 50) / 1000;
     const p = Math.min(1, Math.max(0, progress.get()));
+    // Já sugado para dentro do painel: nada para desenhar (o último quadro com
+    // opacidade 0 vem do listener de progresso).
+    if (p >= 1) return;
 
     if (!s.dragging) {
-      // Giro base + empurrão da rolagem + inércia do arraste.
-      s.angle += (0.09 * (1 + 3 * p) + s.velocity) * dt;
+      // Giro base + aceleração do redemoinho + inércia do arraste.
+      s.angle += (0.09 * (1 + 7 * p * p) + s.velocity) * dt;
       s.velocity *= Math.pow(0.04, dt);
     }
     s.pointerShift += (s.pointerShiftTarget - s.pointerShift) * Math.min(1, dt * 4);

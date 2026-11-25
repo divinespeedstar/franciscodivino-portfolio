@@ -6,33 +6,30 @@ export function whatsappCom(mensagem: string) {
 
 export type Sticker = {
   src: string;
-  /** Cliente e o que a imagem mostra (lido por leitores de tela na lista oculta). */
+  /** Cliente e o que foi feito (lido por leitores de tela na lista oculta). */
   label: string;
-  /** Recorte com borda branca (true) ou disco redondo (false). */
-  cutout?: boolean;
 };
 
-// Todos os adesivos vêm de trabalhos reais: fotos geradas com IA, quadros dos
-// Reels entregues, logos e produtos dos clientes. A ordem alterna recortes e
-// discos e espalha os setores pelo anel.
+// Kit de adesivos 3D (arte/adesivos): um objeto por cliente real ou serviço,
+// todos no mesmo estilo. A ordem espalha cores e setores pelo anel.
+const kit = (slug: string) => `/visuals/adesivos-3d/${slug}.webp`;
 export const stickers: Sticker[] = [
-  { src: "/visuals/adesivos/icepop-sorvete.webp", label: "Ice Pop: foto de sorvete refeita com IA", cutout: true },
-  { src: "/visuals/adesivos/peixaria-prato.webp", label: "Peixaria Tempero & Cia: prato do cardápio novo" },
-  { src: "/visuals/adesivos/skstore-reel.webp", label: "SK Store: Reel Missão Resgate" },
-  { src: "/visuals/adesivos/villa-perfume.webp", label: "Villa Cosméticos: loja online de perfumes", cutout: true },
-  { src: "/visuals/adesivos/villa-degrade.webp", label: "Villa Barbearia: app de agendamento" },
-  { src: "/visuals/adesivos/araujo-aliancas.webp", label: "Araújo Joias: Reel de Black Friday" },
-  { src: "/visuals/adesivos/magicfood-mascote.webp", label: "Magic Food: mascote do app de fotos com IA", cutout: true },
-  { src: "/visuals/adesivos/topcell-logo.webp", label: "Top Cell: anúncios em vídeo com 3D" },
-  { src: "/visuals/adesivos/coisas-vestido.webp", label: "Coisas di Criança: Reel de Natal" },
-  { src: "/visuals/adesivos/brasilmar-agua.webp", label: "Brasilmar: sistema de pedidos de água e gás", cutout: true },
-  { src: "/visuals/adesivos/peixaria-logo.webp", label: "Peixaria Tempero & Cia: logo" },
-  { src: "/visuals/adesivos/skstore-tela.webp", label: "SK Store: loja de peças de celular" },
-  { src: "/visuals/adesivos/icepop-burger.webp", label: "Ice Pop: hambúrguer fotografado com IA", cutout: true },
-  { src: "/visuals/adesivos/delacruz-logo.webp", label: "De'la Cruz Barbearia: app de gestão" },
-  { src: "/visuals/adesivos/magicfood-pizza.webp", label: "Magic Food: foto de pizza gerada com IA" },
-  { src: "/visuals/adesivos/villa-mascote.webp", label: "Villa Cosméticos: mascote da loja" },
-  { src: "/visuals/adesivos/icepop-reel.webp", label: "Ice Pop: comercial Cada taça é uma festa" },
+  { src: kit("peixaria-peixe-frito"), label: "Peixaria Tempero & Cia: sistema de mesas, caixa, iFood e cardápio digital" },
+  { src: kit("skstore-celular"), label: "SK Store: loja online de peças de celular e Reels em estilo game" },
+  { src: kit("icepop-taca"), label: "Ice Pop: fotos do cardápio refeitas com IA" },
+  { src: kit("villa-cadeira"), label: "Villa Barbearia: app de agendamento e comissões" },
+  { src: kit("ia-whatsapp"), label: "Robôs de WhatsApp com IA que atendem e fecham pedidos" },
+  { src: kit("araujo-aliancas"), label: "Araújo Joias: catálogo com pedido pelo WhatsApp e filmes de lançamento" },
+  { src: kit("brasilmar-moto"), label: "Brasilmar: app do entregador com rastreio e aviso no WhatsApp" },
+  { src: kit("magicfood-pizza"), label: "Magic Food: app que gera fotos e vídeos de comida com IA" },
+  { src: kit("coisas-vestido"), label: "Coisas di Criança: Reels de Natal com 3D e voz de IA" },
+  { src: kit("delacruz-tesoura"), label: "De'la Cruz Barbearia: app de agendamento e gestão" },
+  { src: kit("peixaria-painel"), label: "Peixaria Tempero & Cia: painel de pedidos ao vivo" },
+  { src: kit("villa-perfume"), label: "Villa Cosméticos: loja online de perfumes integrada ao caixa" },
+  { src: kit("estudio-reels"), label: "Estúdio de Reels e anúncios feitos com IA" },
+  { src: kit("icepop-burger"), label: "Ice Pop: comercial para o Meta Ads" },
+  { src: kit("topcell-conserto"), label: "Top Cell: anúncios em vídeo com 3D e locução de IA" },
+  { src: kit("brasilmar-galao"), label: "Brasilmar: sistema de pedidos de água, gás e gelo" },
 ];
 
 export const servicos = [

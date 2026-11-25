@@ -35,9 +35,8 @@ a {
   color: var(--tinta);
 }
 
-/* Papel quadriculado: só gradientes, sem imagem. */
-.papel-quadriculado {
-  background-color: var(--papel);
+/* Só as linhas da grade, para ficar por cima de um fundo que muda de cor. */
+.quadriculado {
   background-image:
     linear-gradient(var(--grade) 1px, transparent 1px),
     linear-gradient(90deg, var(--grade) 1px, transparent 1px);

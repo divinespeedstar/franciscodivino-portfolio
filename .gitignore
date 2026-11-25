@@ -3,3 +3,6 @@ dist/
 .codex-*.log
 
 .vercel
+
+# Logs e prévias da geração dos adesivos
+arte/adesivos/work/

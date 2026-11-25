@@ -1,0 +1,13 @@
+STYLE (identical for every sticker in this kit — do not deviate):
+A single collectible designer-toy object, rendered in 3D like a premium blind-box vinyl figure: chunky rounded proportions, slightly oversized and cute but not childish, soft matte vinyl and clay surfaces with satin highlights, smooth generous bevels on every edge, crisp clean geometry, tiny hand-made imperfections only where natural. High-end product render quality, physically based materials, subtle subsurface scattering on soft materials.
+Food and drinks get the exact same toy treatment: simplified chunky shapes, smooth clay-like surfaces, a few big readable details instead of many tiny crumbs — like a vinyl miniature of the dish, never food-photography realism.
+
+LIGHT: one large soft key light from the upper left, gentle cool fill from the right, thin warm rim light on the right edge. Soft ambient occlusion inside the object only. No floor, no ground plane, no cast shadow, no reflections of an environment.
+
+CAMERA: three-quarter view seen slightly from above (about 30 degrees), long lens with little perspective distortion. The whole object is visible and centered, filling about 75% of the frame, never cropped, with clear empty space all around it.
+
+COLOR: keep the object's natural colors but saturated and harmonized with this palette, which must dominate the kit: cobalt blue #2B59FF, acid lime #D6F03C, vermilion orange #FF5224, deep forest green #0F3D2E, açaí purple #4B1D5E, warm cream #F5F2EA, ink black #111111. Use one or two palette accents per object.
+
+FORBIDDEN: any text, letters, numbers, logos, brand marks or readable UI; people or human faces; photographic realism; flat 2D illustration; outlines or cel shading; sticker border (it is added later); props or scenery beyond the single object described; steam, smoke, mist, glow halos or any semi-transparent effect; transparent or translucent glass, plastic or liquid (render glass, bottles and liquids as solid, glossy, opaque tinted vinyl).
+
+BACKGROUND: a perfectly flat, uniform, pure magenta #FF00FF background, edge to edge, with no gradient, no vignette, no shadow and no texture. Never use magenta or pink anywhere on the object itself.
