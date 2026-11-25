@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --papel: #f5f2ea;
+  --grade: #e4dfd3;
+  --tinta: #111111;
+  --urucum: #ff5224;
+  --jambu: #d6f03c;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  font-variation-settings: "opsz" 14;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--jambu);
+  color: var(--tinta);
+}
+
+/* Papel quadriculado: só gradientes, sem imagem. */
+.papel-quadriculado {
+  background-color: var(--papel);
+  background-image:
+    linear-gradient(var(--grade) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grade) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: center center;
+}
+
+/* Grão fixo por cima de tudo: um tile pequeno, sem filtro em tempo real. */
+.grao::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: url("/visuals/textura-grao.png");
+  background-size: 160px 160px;
+  opacity: 0.09;
+}
+
+/* Lettering do nome: tinta + contorno de papel + sombra urucum deslocada,
+   como os letreiros pintados dos barcos. A borda de spray vem do filtro SVG
+   #spray, aplicado uma vez (o título não anima depois de entrar). */
+.letreiro {
+  font-variation-settings: "wdth" 76, "wght" 800, "opsz" 96;
+  letter-spacing: -0.035em;
+  line-height: 0.8;
+  color: var(--tinta);
+  text-shadow:
+    0.035em 0.035em 0 var(--papel),
+    0.075em 0.075em 0 var(--urucum);
+  filter: url(#spray);
+}
+
+.titulo-capitulo {
+  font-variation-settings: "wdth" 82, "wght" 760, "opsz" 72;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
+
+/* Adesivos do anel: posição escrita direto no style pelo loop de animação.
+   A profundidade (data-depth) troca só quando muda de faixa, então o blur
+   não é recalculado a cada quadro. */
+.adesivo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.adesivo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition:
+    filter 0.45s ease,
+    opacity 0.45s ease;
+  filter: drop-shadow(0 10px 14px rgb(17 17 17 / 0.16));
+}
+
+.adesivo[data-depth="mid"] img {
+  filter: blur(1.5px) drop-shadow(0 6px 8px rgb(17 17 17 / 0.1));
+  opacity: 0.9;
+}
+
+.adesivo[data-depth="far"] img {
+  filter: blur(6px);
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  /* Celular: sem blur (caro em GPU fraca); a profundidade fica na escala e na opacidade. */
+  .adesivo img,
+  .adesivo[data-depth="mid"] img,
+  .adesivo[data-depth="far"] img {
+    filter: none;
+  }
+  .adesivo[data-depth="far"] img {
+    opacity: 0.55;
+  }
+}
+
+/* Faixa de luz (流光) só no CTA principal. */
+@property --angulo {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.cta-luz {
+  position: relative;
+  isolation: isolate;
+}
+
+/* O botão não tem fundo próprio: ::before é o anel de luz girando e ::after,
+   por cima dele, é o fundo tinta. Assim só a borda de 2px brilha. */
+.cta-luz {
+  background: transparent !important;
+}
+
+.cta-luz::before,
+.cta-luz::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.cta-luz::before {
+  inset: -2px;
+  background: conic-gradient(from var(--angulo), transparent 0 68%, var(--jambu) 82%, transparent 94%);
+  animation: girar-luz 3.2s linear infinite;
+}
+
+.cta-luz::after {
+  inset: 0;
+  background: var(--tinta);
+}
+
+@keyframes girar-luz {
+  to {
+    --angulo: 360deg;
+  }
+}
+
+/* Ponto "online" da IA. */
+.pulso {
+  animation: pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes pulso {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(214 240 60 / 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(214 240 60 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-luz::before,
+  .pulso {
+    animation: none;
+  }
+  .adesivo img {
+    transition: none;
+  }
+}
