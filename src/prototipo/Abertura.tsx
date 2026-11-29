@@ -1,20 +1,14 @@
-import { motion, MotionValue, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useAnimate, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useRef } from "react";
-import { whatsappCom } from "./data";
+import { useEffect, useRef } from "react";
+import { adesivoPeixaria, OFERTA, PEIXARIA, TELEFONE, whatsappCom } from "./data";
 import { OrbitRing } from "./OrbitRing";
-import { PeixariaEstatica, PeixariaPalco } from "./PeixariaChapter";
-import { useFaixa } from "./useFaixa";
 
-/* Abertura: topo + capítulo 01 da Peixaria num único palco fixo, sem corte.
-   O anel de adesivos gira em volta do nome; ao rolar, o texto sai, o anel vira
-   um redemoinho e é sugado para o centro, onde o painel da Peixaria nasce.
-   Um só trilho de rolagem dirige as duas partes. */
-
-// Distâncias de rolagem de cada parte (em vh). O palco fixo soma mais 100vh.
-const TOPO_VH = 130;
-const PEIXARIA_VH = 460;
-const CORTE = TOPO_VH / (TOPO_VH + PEIXARIA_VH);
+/* Topo: nome, oferta, CTA e a prova na primeira tela.
+   Momento-assinatura "o pedido que cai": de 0 a 1,5 s depois de carregar, o
+   adesivo da Peixaria sai do fundo do anel, passa pela frente e cai no cartão
+   com o número real. Todo o texto já está no HTML desde o início: o LCP não
+   depende de animação nenhuma. */
 
 export function Abertura() {
   const reduceMotion = useReducedMotion();
@@ -22,140 +16,136 @@ export function Abertura() {
 }
 
 function AberturaAnimada() {
-  const trilhoRef = useRef<HTMLElement>(null);
+  return <Topo animado />;
+}
+
+/* "Reduzir movimento": o mesmo topo, com o anel parado e o adesivo já no cartão. */
+export function AberturaEstatica() {
+  return <Topo animado={false} />;
+}
+
+function Topo({ animado }: { animado: boolean }) {
   const palcoRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: trilhoRef, offset: ["start start", "end end"] });
-
-  // Topo: 0 → 1 na primeira parte do trilho. Peixaria: 0 → 1 no resto, e
-  // negativa durante o topo (é quando o painel começa a nascer).
-  const topo = useTransform(scrollYProgress, (v) => Math.min(1, Math.max(0, v / CORTE)));
-  const peixaria = useTransform(scrollYProgress, (v) => (v - CORTE) / (1 - CORTE));
-
-  const fundo = useFaixa(peixaria, [0.78, 0.88], ["#F5F2EA", "#0C0D0B"]);
-  const gradeOpacity = useFaixa(peixaria, [0.74, 0.84], [1, 0]);
 
   return (
     <section
-      ref={trilhoRef}
       id="topo"
-      className="relative"
-      style={{ height: `${100 + TOPO_VH + PEIXARIA_VH}vh` }}
+      className="quadriculado relative overflow-clip bg-papel px-5 pb-12 pt-20 sm:px-8 lg:min-h-[100svh] lg:pb-16 lg:pt-28"
       aria-labelledby="topo-titulo"
     >
-      {/* Âncora do menu "Trabalhos": início do capítulo da Peixaria. */}
-      <span id="peixaria" className="absolute left-0" style={{ top: `${TOPO_VH}vh` }} aria-hidden="true" />
+      <div className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-5 lg:grid-cols-[1fr_minmax(0,520px)] lg:grid-rows-[auto_auto]">
+        <h1
+          id="topo-titulo"
+          className="letreiro text-center text-[clamp(3rem,15vw,4.6rem)] lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left lg:text-[clamp(4.6rem,7.4vw,7.4rem)]"
+        >
+          <span className="block">Francisco</span>
+          <span className="block">Divino</span>
+        </h1>
 
-      <motion.div
-        ref={palcoRef}
-        className="sticky top-0 h-[100svh] min-h-[600px] select-none overflow-clip"
-        style={{ backgroundColor: fundo, touchAction: "pan-y" }}
-      >
-        <motion.div className="quadriculado pointer-events-none absolute inset-0" style={{ opacity: gradeOpacity }} aria-hidden="true" />
-
-        <PeixariaPalco p={peixaria} />
-
-        <div className="pointer-events-none absolute inset-0 z-40">
-          <OrbitRing progress={topo} dragArea={palcoRef} />
-          <ConteudoTopo progresso={topo} />
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div ref={palcoRef} className="relative mx-auto aspect-square w-full max-w-[min(88vw,520px)] select-none">
+            <OrbitRing stage={palcoRef} animado={animado} />
+            <Foto />
+            <CartaoProva animado={animado} />
+          </div>
         </div>
-      </motion.div>
+
+        <div className="flex flex-col items-center text-center lg:col-start-1 lg:row-start-2 lg:items-start lg:self-start lg:text-left">
+          <p className="max-w-[34ch] text-[17px] font-medium leading-snug text-tinta/80 sm:text-xl">{OFERTA}</p>
+          <a
+            href={whatsappCom("Oi Francisco, vim pelo seu site e quero saber mais.")}
+            target="_blank"
+            rel="noreferrer"
+            className="cta-luz mt-6 inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold text-papel transition-transform active:scale-95 sm:text-base"
+          >
+            Quero um sistema assim
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          <p className="mt-3 font-mono text-[12px] text-tinta/70">Resposta pelo WhatsApp · {TELEFONE}</p>
+        </div>
+      </div>
     </section>
   );
 }
 
-function ConteudoTopo({ progresso }: { progresso: MotionValue<number> }) {
-  const opacity = useFaixa(progresso, [0, 0.32], [1, 0]);
-  const y = useFaixa(progresso, [0, 0.4], [0, -70]);
-  const scale = useFaixa(progresso, [0, 0.4], [1, 0.94]);
-  const dicaOpacity = useFaixa(progresso, [0, 0.08], [1, 0]);
-  // Depois que o texto some, ele não pode mais receber cliques por cima do painel.
-  const pointerEvents = useTransform(progresso, (v) => (v > 0.3 ? "none" : "auto"));
-
+function Foto() {
   return (
-    <>
-      <motion.div
-        className="absolute inset-0 z-20 flex flex-col items-center justify-center px-5 text-center"
-        style={{ opacity, y, scale, pointerEvents }}
-      >
-        <TextoTopo />
-      </motion.div>
-      <motion.p
-        className="absolute bottom-4 left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-full bg-papel/85 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-tinta/60 ring-1 ring-tinta/10 backdrop-blur-sm"
-        style={{ opacity: dicaOpacity }}
-      >
-        clientes reais em órbita · role para abrir
-      </motion.p>
-    </>
+    <div className="absolute left-1/2 top-[6%] z-20 w-[52%] -translate-x-1/2 overflow-hidden rounded-b-[28px] rounded-t-full bg-breu shadow-[0_18px_40px_rgb(17_17_17/0.25)] ring-[6px] ring-papel">
+      <picture>
+        <source srcSet="/visuals/francisco-divino.avif" type="image/avif" />
+        <img
+          src="/visuals/francisco-divino.jpg"
+          alt="Francisco Divino"
+          width={1024}
+          height={1536}
+          className="aspect-[3/4] h-auto w-full object-cover object-top"
+          // React 18 só repassa o atributo em minúsculas.
+          {...{ fetchpriority: "high" }}
+        />
+      </picture>
+    </div>
   );
 }
 
-/* Topo enxuto, como a Ardot: nome, uma frase e um botão. Quem são os adesivos
-   fica na lista oculta do anel (leitores de tela) e na dica do rodapé. */
-function TextoTopo() {
-  const linhas = ["Francisco", "Divino"];
+function CartaoProva({ animado }: { animado: boolean }) {
+  const [escopo, animar] = useAnimate<HTMLDivElement>();
+  const adesivoRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const adesivo = adesivoRef.current;
+    const cartao = escopo.current;
+    if (!animado || !adesivo || !cartao) return;
+    const palco = cartao.parentElement;
+    if (!palco) return;
+
+    // Medido uma vez, no início da animação (sem estado do React).
+    const p = palco.getBoundingClientRect();
+    const a = adesivo.getBoundingClientRect();
+    const ax = a.left + a.width / 2 - p.left;
+    const ay = a.top + a.height / 2 - p.top;
+    // Ponto de partida: fundo do anel (alto, à direita); depois passa pela
+    // frente (embaixo, à esquerda) e cai no cartão.
+    const fundo = { x: p.width * 0.78 - ax, y: p.height * 0.24 - ay };
+    const frente = { x: p.width * 0.2 - ax, y: p.height * 0.66 - ay };
+
+    const controles = animar(
+      adesivo,
+      {
+        x: [fundo.x, frente.x, 0],
+        y: [fundo.y, frente.y - 30, 0],
+        scale: [0.55, 1.15, 1],
+        rotate: [18, -14, 0],
+        opacity: [0, 1, 1],
+      },
+      { duration: 1.5, times: [0, 0.55, 1], ease: ["easeInOut", [0.3, 1.4, 0.5, 1]] },
+    );
+    const quique = animar(cartao, { scale: [1, 1, 1.045, 1] }, { duration: 1.75, times: [0, 0.82, 0.9, 1] });
+    return () => {
+      controles.stop();
+      quique.stop();
+    };
+  }, [animado, animar, escopo]);
 
   return (
-    <>
-      <h1 id="topo-titulo" className="letreiro text-[clamp(3.6rem,min(22vw,18svh),12.5rem)]">
-        {linhas.map((linha, indice) => (
-          <motion.span
-            key={linha}
-            className="block"
-            initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.9, delay: 0.15 + indice * 0.12, ease: [0.2, 0.8, 0.2, 1] }}
-          >
-            {linha}
-          </motion.span>
-        ))}
-      </h1>
-
-      <motion.p
-        className="-mt-1 font-caveat text-[clamp(1.8rem,3.8vw,3rem)] font-semibold text-rio sm:-mt-3"
-        initial={{ opacity: 0, rotate: -8, scale: 0.9 }}
-        animate={{ opacity: 1, rotate: -4, scale: 1 }}
-        transition={{ duration: 0.7, delay: 0.55, type: "spring", stiffness: 200, damping: 14 }}
-      >
-        IA de verdade, feita no Pará
-      </motion.p>
-
-      <motion.a
-        href={whatsappCom("Oi, Francisco! Vim pelo seu site e quero colocar IA no meu negócio.")}
-        target="_blank"
-        rel="noreferrer"
-        className="cta-luz pointer-events-auto mt-7 inline-flex items-center gap-2 rounded-full px-7 py-4 text-[15px] font-semibold text-papel sm:text-base"
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        whileHover={{ scale: 1.04 }}
-        whileTap={{ scale: 0.94 }}
-        transition={{ type: "spring", stiffness: 400, damping: 22, delay: 0.75 }}
-      >
-        Quero IA no meu negócio
-        <ArrowUpRight size={18} aria-hidden="true" />
-      </motion.a>
-    </>
-  );
-}
-
-/* "Reduzir movimento": topo parado (anel estático) e a Peixaria em blocos. */
-function AberturaEstatica() {
-  const secaoRef = useRef<HTMLElement>(null);
-  const parado = useMotionValue(0);
-
-  return (
-    <>
-      <section
-        ref={secaoRef}
-        id="topo"
-        className="quadriculado relative h-[100svh] min-h-[600px] select-none overflow-clip bg-papel"
-        aria-labelledby="topo-titulo"
-      >
-        <OrbitRing progress={parado} dragArea={secaoRef} />
-        <div className="relative z-20 flex h-full flex-col items-center justify-center px-5 text-center">
-          <TextoTopo />
-        </div>
-      </section>
-      <PeixariaEstatica />
-    </>
+    <div
+      ref={escopo}
+      className="absolute bottom-[2%] left-[5%] z-40 flex w-[90%] items-center gap-3 rounded-[22px] bg-white/95 p-2.5 pr-4 shadow-[0_14px_30px_rgb(17_17_17/0.18)] ring-1 ring-tinta/10 sm:gap-4 sm:p-3"
+    >
+      <img
+        ref={adesivoRef}
+        src={adesivoPeixaria.src}
+        alt=""
+        width={180}
+        height={180}
+        className="h-14 w-14 shrink-0 drop-shadow-[0_6px_8px_rgb(17_17_17/0.18)] sm:h-16 sm:w-16"
+        style={animado ? { opacity: 0 } : undefined}
+      />
+      <p className="text-left text-[13px] leading-snug sm:text-[15px]">
+        <span className="font-semibold">{PEIXARIA.cliente}</span>
+        <span className="text-tinta/70"> · </span>
+        <span className="font-bold text-tinta">{PEIXARIA.pedidos30Dias} pedidos pagos em 30 dias</span>
+        <span className="text-tinta/70"> pelo sistema</span>
+      </p>
+    </div>
   );
 }

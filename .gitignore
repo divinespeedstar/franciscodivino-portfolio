@@ -6,3 +6,6 @@ dist/
 
 # Logs e prévias da geração dos adesivos
 arte/adesivos/work/
+
+# Saídas brutas da geração dos adesivos (os 16 PNG já versionados continuam no git)
+arte/adesivos/out/

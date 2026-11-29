@@ -1,17 +1,27 @@
-import { motion, MotionValue, useMotionValueEvent, useTransform } from "framer-motion";
+import {
+  motion,
+  MotionValue,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { ReactNode, useEffect, useState } from "react";
-import { whatsappCom } from "./data";
+import { ReactNode, useEffect, useRef, useState } from "react";
+import { PEIXARIA, whatsappCom } from "./data";
 import { useFaixa } from "./useFaixa";
 import { CamadaCaixa, CamadaCardapio, CamadaIfood, CamadaMesas, DashboardTop } from "./PeixariaMock";
 
-/* Capítulo "A Peixaria aberta": o painel nasce no centro do redemoinho de
-   adesivos, ganha vida com cursores e avisos, se abre em camadas (vista
-   explodida) e termina no número. Tudo é dirigido pela rolagem com motion
-   values (sem setState por quadro). O palco fixo e o trilho de rolagem ficam
-   em Abertura.tsx, compartilhados com o topo. */
+/* Caso 01 · Peixaria Tempero & Cia, em no máximo 150vh (era 690vh).
+   O número real fica fixo e visível o tempo todo; a rolagem só abre o painel
+   em camadas (vista explodida). Nada de setState em scroll ou resize:
+   - escala do painel: motion value recalculado no resize;
+   - layout celular/desktop: matchMedia, que só avisa ao cruzar o breakpoint;
+   - painel "ao vivo": useInView (muda só ao entrar/sair da tela). */
 
-const PEDIDOS_30_DIAS = 1265;
+const ALTURA_VH = 150;
+
 const camadas = [
   { rotulo: "Painel ao vivo", detalhe: "salão + delivery" },
   { rotulo: "Mesas e comandas", detalhe: "20 mesas" },
@@ -20,182 +30,161 @@ const camadas = [
   { rotulo: "Cardápio digital", detalhe: "QR na mesa" },
 ];
 
-function useTela() {
-  const [tela, setTela] = useState(() => ({
-    largura: typeof window === "undefined" ? 1440 : window.innerWidth,
-    altura: typeof window === "undefined" ? 900 : window.innerHeight,
-  }));
+const MENSAGEM = "Oi Francisco, vi o caso da Peixaria Tempero & Cia no seu site e quero um sistema assim.";
 
-  useEffect(() => {
-    const onResize = () => setTela({ largura: window.innerWidth, altura: window.innerHeight });
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  return tela;
+export function PeixariaCapitulo() {
+  const reduceMotion = useReducedMotion();
+  return reduceMotion ? <PeixariaEstatica /> : <PeixariaAnimada />;
 }
 
-/**
- * `p` vai de 0 (painel inteiro na tela) a 1 (fim do capítulo). Valores
- * negativos são o fim do topo: é ali que o título e o painel começam a surgir.
- */
-export function PeixariaPalco({ p }: { p: MotionValue<number> }) {
-  const { largura, altura } = useTela();
-  const compact = largura < 760;
-  const W = compact ? 380 : 1120;
-  const H = compact ? 640 : 680;
-  const fit = Math.min((largura * 0.92) / W, (altura * (compact ? 0.66 : 0.72)) / H);
-  const spacing = compact ? 120 : 150;
+function useCompacto() {
+  const consulta = "(max-width: 759px)";
+  const [compacto, setCompacto] = useState(() =>
+    typeof window === "undefined" ? false : window.matchMedia(consulta).matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(consulta);
+    const onChange = (event: MediaQueryListEvent) => setCompacto(event.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return compacto;
+}
 
-  const [live, setLive] = useState(false);
-  useMotionValueEvent(p, "change", (valor) => setLive(valor > 0.17 && valor < 0.5));
-
-  // Fase 1: o painel nasce pequeno no centro do redemoinho e cresce, com o
-  // título do capítulo chegando logo depois.
-  const tituloOpacity = useFaixa(p, [-0.07, -0.01, 0.1, 0.18], [0, 1, 1, 0]);
-  const tituloY = useFaixa(p, [-0.07, 0, 0.18], [36, 0, -70]);
-  const entradaOpacity = useFaixa(p, [-0.13, -0.08], [0, 1]);
-  const entradaScale = useFaixa(p, [-0.13, 0.2], [0.18, 1]);
-  const entradaY = useFaixa(p, [-0.13, 0.2], [altura * 0.04, 0]);
-  const clip = useFaixa(p, [-0.13, 0.2], ["inset(34% 34% 34% 34% round 200px)", "inset(0% 0% 0% 0% round 22px)"]);
-
-  // Fase 3: vista explodida.
-  const ex = useFaixa(p, [0.5, 0.7], [0, 1]);
-  const rotateX = useFaixa(ex, [0, 1], [0, compact ? 58 : 54]);
-  const rotateZ = useFaixa(ex, [0, 1], [0, compact ? -6 : -11]);
-  const grupoScale = useFaixa(ex, [0, 1], [1, compact ? 0.74 : 0.7]);
-  const grupoY = useFaixa(p, [0.5, 0.7, 0.8, 0.9], [0, altura * 0.04, altura * 0.04, -altura * 0.16]);
-  const legendaOpacity = useFaixa(p, [0.27, 0.32, 0.46, 0.5], [0, 1, 1, 0]);
-  const explodidaOpacity = useFaixa(p, [0.58, 0.64, 0.8, 0.86], [0, 1, 1, 0]);
-
-  // Fase 4: o fundo escurece (em Abertura) e o número aparece.
-  const camadasOpacity = useFaixa(p, [0.84, 0.92], [1, compact ? 0.06 : 0.12]);
-  const numeroOpacity = useFaixa(p, [0.86, 0.92], [0, 1]);
-  const numeroY = useFaixa(p, [0.86, 0.94], [60, 0]);
-  const contagem = useFaixa(p, [0.87, 0.96], [0, PEDIDOS_30_DIAS]);
-  const contagemTexto = useTransform(contagem, (valor) => Math.round(valor).toLocaleString("pt-BR"));
-
+function Numero() {
   return (
-    <>
-      {/* Título do capítulo */}
-      <motion.div
-        className="pointer-events-none absolute inset-x-0 top-[10vh] z-20 px-6 text-center"
-        style={{ opacity: tituloOpacity, y: tituloY }}
-      >
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-tinta/55 sm:text-xs">
-          Capítulo 01 · Peixaria Tempero & Cia
-        </p>
-        <h2 id="peixaria-titulo" className="titulo-capitulo mx-auto mt-4 max-w-[15ch] text-[clamp(2.4rem,6.4vw,5.6rem)]">
-          Uma peixaria de 20 mesas, <span className="mr-[0.12em] font-caveat text-[1.1em] font-semibold text-rio">aberta</span> por dentro.
-        </h2>
-      </motion.div>
-
-      {/* Palco 3D */}
-      <div className="absolute inset-0 grid place-items-center" style={{ perspective: "1800px" }}>
-        <motion.div style={{ y: entradaY, scale: entradaScale, opacity: entradaOpacity, transformStyle: "preserve-3d" }}>
-          <div style={{ width: W, height: H, transform: `scale(${fit})`, transformStyle: "preserve-3d" }}>
-            <motion.div
-              className="relative h-full w-full"
-              style={{ rotateX, rotateZ, scale: grupoScale, y: grupoY, transformStyle: "preserve-3d" }}
-            >
-              <Camada indice={4} ex={ex} spacing={spacing} opacity={camadasOpacity}>
-                <CamadaCardapio compact={compact} />
-              </Camada>
-              <Camada indice={3} ex={ex} spacing={spacing} opacity={camadasOpacity}>
-                <CamadaIfood compact={compact} />
-              </Camada>
-              <Camada indice={2} ex={ex} spacing={spacing} opacity={camadasOpacity}>
-                <CamadaCaixa compact={compact} />
-              </Camada>
-              <Camada indice={1} ex={ex} spacing={spacing} opacity={camadasOpacity}>
-                <CamadaMesas compact={compact} />
-              </Camada>
-              <Camada indice={0} ex={ex} spacing={spacing} opacity={camadasOpacity} clip={clip}>
-                <DashboardTop compact={compact} live={live} />
-              </Camada>
-
-              {camadas.map((camada, indice) => (
-                <Etiqueta key={camada.rotulo} indice={indice} ex={ex} spacing={spacing} opacity={explodidaOpacity} compact={compact}>
-                  <span className="font-mono text-[13px] text-tinta/50">0{indice + 1}</span>
-                  <span className="text-[17px] font-semibold">{camada.rotulo}</span>
-                  {!compact && <span className="font-mono text-[12px] text-tinta/50">{camada.detalhe}</span>}
-                </Etiqueta>
-              ))}
-            </motion.div>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Legenda da fase ao vivo */}
-      <motion.p
-        className="absolute inset-x-0 bottom-[5vh] z-20 mx-auto max-w-[min(92vw,720px)] px-4 text-center font-mono text-[11px] leading-relaxed text-tinta/60 sm:text-xs"
-        style={{ opacity: legendaOpacity }}
-      >
-        O cliente pede pelo QR da mesa ou pelo WhatsApp, a IA confirma, o iFood entra sozinho e o garçom fecha a
-        comanda no Pix. Interface ilustrativa baseada no sistema real.
-      </motion.p>
-
-      {/* Legenda da vista explodida */}
-      <motion.p
-        className="absolute inset-x-0 top-[7vh] z-20 px-6 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-tinta/60 sm:text-xs"
-        style={{ opacity: explodidaOpacity }}
-      >
-        5 camadas · 1 sistema feito sob medida
-      </motion.p>
-
-      {/* Número final */}
-      <motion.div
-        className="absolute inset-x-0 bottom-[12vh] z-30 px-6 text-center text-papel"
-        style={{ opacity: numeroOpacity, y: numeroY }}
-      >
-        <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-nevoa sm:text-xs">Em 30 dias, pelo sistema</p>
-        <p className="titulo-capitulo mt-2 text-[clamp(4.5rem,17vw,15rem)] leading-[0.8] text-urucum" aria-hidden="true">
-          <motion.span className="tabular-nums">{contagemTexto}</motion.span>
-        </p>
-        <p className="sr-only">1.265 pedidos pagos</p>
-        <p className="mt-3 text-[clamp(1.1rem,2.4vw,1.8rem)] font-semibold">pedidos pagos passaram pelo painel</p>
-        <p className="mx-auto mt-2 max-w-[44ch] font-mono text-[11px] leading-relaxed text-nevoa sm:text-xs">
-          registro de 20/09/2026 · cerca de 42 por dia · ~9.427 pedidos no total até 10/10/2026
-        </p>
-        <a
-          href={whatsappCom("Oi, Francisco! Vi o case da Peixaria no seu site e quero um sistema assim no meu negócio.")}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-7 inline-flex items-center gap-2 rounded-full bg-papel px-6 py-3.5 text-[15px] font-semibold text-tinta transition-transform active:scale-95"
-        >
-          Quero isso no meu negócio
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
-      </motion.div>
-    </>
+    <motion.div
+      className="text-center"
+      initial={{ opacity: 0, scale: 0.94 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+    >
+      <p className="titulo-capitulo text-[clamp(3.6rem,13vw,7.5rem)] leading-[0.85] text-urucum">{PEIXARIA.pedidos30Dias}</p>
+      <p className="mt-1 text-[clamp(1rem,2.2vw,1.4rem)] font-semibold">
+        pedidos pagos em 30 dias pelo sistema = {PEIXARIA.faturamento30Dias}
+      </p>
+      <p className="mt-1 font-mono text-[11px] text-nevoa sm:text-xs">
+        {PEIXARIA.registro} · {PEIXARIA.totalPedidos}
+      </p>
+    </motion.div>
   );
 }
 
-function Camada({
-  indice,
-  ex,
-  spacing,
-  opacity,
-  clip,
-  children,
-}: {
-  indice: number;
-  ex: MotionValue<number>;
-  spacing: number;
-  opacity: MotionValue<number>;
-  clip?: MotionValue<string>;
-  children: ReactNode;
-}) {
-  // Camada 0 fica no alto (z positivo), as outras descem. Centrado em 2 para
-  // o bloco explodido continuar no meio da tela.
-  const z = useTransform(ex, (valor) => (2 - indice) * valor * spacing);
-  // As camadas de baixo só aparecem quando a explosão começa (antes ficariam
-  // no mesmo plano do painel e piscariam).
-  const visivel = useFaixa(ex, [0, 0.05], [indice === 0 ? 1 : 0, 1]);
-  const opacidade = useTransform([visivel, opacity], ([a, b]) => (a as number) * (b as number));
+function Cabecalho() {
+  return (
+    <div className="px-5 text-center">
+      <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-nevoa sm:text-xs">Caso 01 · {PEIXARIA.cliente}</p>
+      <h2 id="peixaria-titulo" className="titulo-capitulo mx-auto mt-2 max-w-[22ch] text-[clamp(1.5rem,3.6vw,2.6rem)] text-papel">
+        Mesas, caixa, cardápio e iFood num sistema só.
+      </h2>
+    </div>
+  );
+}
+
+function PeixariaAnimada() {
+  const secaoRef = useRef<HTMLElement>(null);
+  const palcoRef = useRef<HTMLDivElement>(null);
+  const compacto = useCompacto();
+  const W = compacto ? 380 : 1120;
+  const H = compacto ? 640 : 680;
+  const espaco = compacto ? 120 : 150;
+
+  // Escala do painel para caber na tela: motion value, sem re-render.
+  const escala = useMotionValue(0.6);
+  useEffect(() => {
+    const atualizar = () => {
+      escala.set(Math.min((window.innerWidth * 0.92) / W, (window.innerHeight * (compacto ? 0.5 : 0.52)) / H));
+    };
+    atualizar();
+    window.addEventListener("resize", atualizar);
+    return () => window.removeEventListener("resize", atualizar);
+  }, [W, H, compacto, escala]);
+
+  const aoVivo = useInView(palcoRef, { amount: 0.4 });
+
+  const { scrollYProgress } = useScroll({ target: secaoRef, offset: ["start start", "end end"] });
+  const ex = useFaixa(scrollYProgress, [0.12, 0.85], [0, 1]);
+  const rotateX = useFaixa(ex, [0, 1], [0, compacto ? 56 : 52]);
+  const rotateZ = useFaixa(ex, [0, 1], [0, compacto ? -6 : -10]);
+  const grupoEscala = useFaixa(ex, [0, 1], [1, compacto ? 0.78 : 0.74]);
+  const etiquetas = useFaixa(ex, [0.35, 0.7], [0, 1]);
 
   return (
-    <motion.div className="absolute inset-0" style={{ z, opacity: opacidade, clipPath: clip }}>
+    <section
+      ref={secaoRef}
+      id="peixaria"
+      className="relative bg-breu text-papel"
+      style={{ height: `${ALTURA_VH}vh` }}
+      aria-labelledby="peixaria-titulo"
+    >
+      <div className="sticky top-0 flex h-[100svh] min-h-[600px] flex-col items-center gap-3 overflow-clip pt-20 sm:gap-5 sm:pt-24">
+        <Cabecalho />
+        <Numero />
+        {/* O painel tem tamanho fixo e é só escalado: fica fora do fluxo
+            (absoluto, centrado) para o tamanho real não empurrar o número. */}
+        <div ref={palcoRef} className="relative min-h-0 w-full flex-1" style={{ perspective: "1800px" }}>
+          <motion.div
+            className="absolute left-1/2 top-1/2"
+            style={{ width: W, height: H, marginLeft: -W / 2, marginTop: -H / 2, scale: escala, transformStyle: "preserve-3d" }}
+          >
+            <motion.div
+              className="relative h-full w-full"
+              style={{ rotateX, rotateZ, scale: grupoEscala, transformStyle: "preserve-3d" }}
+            >
+              <Camada indice={4} ex={ex} espaco={espaco}>
+                <CamadaCardapio compact={compacto} />
+              </Camada>
+              <Camada indice={3} ex={ex} espaco={espaco}>
+                <CamadaIfood compact={compacto} />
+              </Camada>
+              <Camada indice={2} ex={ex} espaco={espaco}>
+                <CamadaCaixa compact={compacto} />
+              </Camada>
+              <Camada indice={1} ex={ex} espaco={espaco}>
+                <CamadaMesas compact={compacto} />
+              </Camada>
+              <Camada indice={0} ex={ex} espaco={espaco}>
+                <DashboardTop compact={compacto} live={aoVivo} />
+              </Camada>
+              {camadas.map((camada, indice) => (
+                <Etiqueta key={camada.rotulo} indice={indice} ex={ex} espaco={espaco} opacity={etiquetas} compacto={compacto}>
+                  <span className="font-mono text-[13px] text-tinta/60">0{indice + 1}</span>
+                  <span className="text-[17px] font-semibold">{camada.rotulo}</span>
+                  {!compacto && <span className="font-mono text-[12px] text-tinta/60">{camada.detalhe}</span>}
+                </Etiqueta>
+              ))}
+            </motion.div>
+          </motion.div>
+        </div>
+        <div className="flex flex-col items-center gap-2 px-5 pb-6">
+          <a
+            href={whatsappCom(MENSAGEM)}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-papel px-6 py-3.5 text-[15px] font-semibold text-tinta transition-transform active:scale-95"
+          >
+            Quero um sistema assim
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          <p className="max-w-[60ch] text-center font-mono text-[10px] leading-relaxed text-nevoa sm:text-[11px]">
+            Interface ilustrativa baseada no sistema real; o número acima é o registrado no sistema.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Camada({ indice, ex, espaco, children }: { indice: number; ex: MotionValue<number>; espaco: number; children: ReactNode }) {
+  // Camada 0 fica no alto (z positivo), as outras descem. Centrado em 2 para
+  // o bloco explodido continuar no meio do palco.
+  const z = useTransform(ex, (valor) => (2 - indice) * valor * espaco);
+  // As camadas de baixo só aparecem quando a explosão começa (antes ficariam
+  // no mesmo plano do painel e piscariam).
+  const opacity = useFaixa(ex, [0, 0.05], [indice === 0 ? 1 : 0, 1]);
+  return (
+    <motion.div className="absolute inset-0" style={{ z, opacity }}>
       {children}
     </motion.div>
   );
@@ -204,57 +193,64 @@ function Camada({
 function Etiqueta({
   indice,
   ex,
-  spacing,
+  espaco,
   opacity,
-  compact,
+  compacto,
   children,
 }: {
   indice: number;
   ex: MotionValue<number>;
-  spacing: number;
+  espaco: number;
   opacity: MotionValue<number>;
-  compact: boolean;
+  compacto: boolean;
   children: ReactNode;
 }) {
-  const z = useTransform(ex, (valor) => (2 - indice) * valor * spacing + 1);
-
+  const z = useTransform(ex, (valor) => (2 - indice) * valor * espaco + 1);
   // O transform do Framer (z) substituiria classes translate do Tailwind, então
   // o posicionamento fora da camada usa right/left calculados, não translate.
   return (
     <motion.div
-      className={`absolute flex items-center gap-3 whitespace-nowrap ${compact ? "-top-5 left-4" : "right-[calc(100%+12px)] top-1/2 -mt-6"}`}
+      className={`absolute flex items-center gap-3 whitespace-nowrap ${compacto ? "-top-5 left-4" : "right-[calc(100%+12px)] top-1/2 -mt-6"}`}
       style={{ z, opacity }}
+      aria-hidden="true"
     >
-      <span className="flex items-center gap-3 rounded-full bg-white/90 px-4 py-2 text-tinta shadow-lg ring-1 ring-tinta/10">{children}</span>
-      {!compact && <span className="h-px w-14 bg-tinta/40" />}
+      <span className="flex items-center gap-3 rounded-full bg-white px-4 py-2 text-tinta shadow-lg ring-1 ring-tinta/10">{children}</span>
+      {!compacto && <span className="h-px w-14 bg-papel/40" />}
     </motion.div>
   );
 }
 
 /* Versão para quem pediu "reduzir movimento": tudo visível, sem pin nem 3D. */
 export function PeixariaEstatica() {
+  const compacto = useCompacto();
   return (
-    <section id="peixaria" className="bg-papel px-5 py-24 sm:px-10" aria-labelledby="peixaria-titulo">
-      <p className="text-center font-mono text-xs uppercase tracking-[0.25em] text-tinta/55">Capítulo 01 · Peixaria Tempero & Cia</p>
-      <h2 id="peixaria-titulo" className="titulo-capitulo mx-auto mt-4 max-w-[15ch] text-center text-[clamp(2.4rem,6.4vw,5.6rem)]">
-        Uma peixaria de 20 mesas, aberta por dentro.
-      </h2>
-      <div className="mx-auto mt-12 aspect-[1120/680] w-full max-w-5xl">
-        <DashboardTop compact={false} live={false} />
+    <section id="peixaria" className="bg-breu px-5 py-20 text-papel sm:px-10" aria-labelledby="peixaria-titulo">
+      <Cabecalho />
+      <div className="mt-8">
+        <Numero />
       </div>
-      <ol className="mx-auto mt-10 grid max-w-5xl gap-3 sm:grid-cols-5">
+      <div className={`mx-auto mt-10 w-full ${compacto ? "aspect-[380/640] max-w-[380px]" : "aspect-[1120/680] max-w-5xl"}`}>
+        <DashboardTop compact={compacto} live={false} />
+      </div>
+      <ol className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-5">
         {camadas.map((camada, indice) => (
-          <li key={camada.rotulo} className="rounded-2xl bg-white p-4 ring-1 ring-tinta/10">
-            <span className="font-mono text-xs text-tinta/50">0{indice + 1}</span>
+          <li key={camada.rotulo} className="rounded-2xl bg-white p-4 text-tinta">
+            <span className="font-mono text-xs text-tinta/60">0{indice + 1}</span>
             <p className="mt-1 font-semibold">{camada.rotulo}</p>
-            <p className="font-mono text-xs text-tinta/55">{camada.detalhe}</p>
+            <p className="font-mono text-xs text-tinta/70">{camada.detalhe}</p>
           </li>
         ))}
       </ol>
-      <div className="mx-auto mt-14 max-w-3xl rounded-[32px] bg-breu p-10 text-center text-papel">
-        <p className="titulo-capitulo text-[clamp(4rem,14vw,10rem)] leading-none text-urucum">1.265</p>
-        <p className="mt-2 text-xl font-semibold">pedidos pagos passaram pelo painel em 30 dias</p>
-        <p className="mt-2 font-mono text-xs text-nevoa">registro de 20/09/2026 · ~9.427 pedidos no total até 10/10/2026</p>
+      <div className="mt-10 flex justify-center">
+        <a
+          href={whatsappCom(MENSAGEM)}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-papel px-6 py-3.5 text-[15px] font-semibold text-tinta"
+        >
+          Quero um sistema assim
+          <ArrowUpRight size={18} aria-hidden="true" />
+        </a>
       </div>
     </section>
   );
