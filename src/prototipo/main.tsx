@@ -1,12 +1,17 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "@fontsource-variable/bricolage-grotesque/standard.css";
-import "@fontsource-variable/jetbrains-mono";
 import Prototipo from "./Prototipo";
 import "./prototipo.css";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const raiz = document.getElementById("root")!;
+const app = (
   <React.StrictMode>
     <Prototipo />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+
+// No build o topo já vem pronto no HTML e o React só assume o que existe.
+// No servidor de desenvolvimento o #root vem vazio.
+if (raiz.firstElementChild) ReactDOM.hydrateRoot(raiz, app);
+else ReactDOM.createRoot(raiz).render(app);

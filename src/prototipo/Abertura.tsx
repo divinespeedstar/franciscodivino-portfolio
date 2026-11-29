@@ -7,8 +7,8 @@ import { OrbitRing } from "./OrbitRing";
 /* Topo: nome, oferta, CTA e a prova na primeira tela.
    Momento-assinatura "o pedido que cai": de 0 a 1,5 s depois de carregar, o
    adesivo da Peixaria sai do fundo do anel, passa pela frente e cai no cartão
-   com o número real. Todo o texto já está no HTML desde o início: o LCP não
-   depende de animação nenhuma. */
+   com o número real. O build grava este topo pronto no prototipo.html: nome,
+   oferta e prova aparecem antes de o JavaScript baixar. */
 
 export function Abertura() {
   const reduceMotion = useReducedMotion();
@@ -137,8 +137,7 @@ function CartaoProva({ animado }: { animado: boolean }) {
         alt=""
         width={180}
         height={180}
-        className="h-14 w-14 shrink-0 drop-shadow-[0_6px_8px_rgb(17_17_17/0.18)] sm:h-16 sm:w-16"
-        style={animado ? { opacity: 0 } : undefined}
+        className="adesivo-prova h-14 w-14 shrink-0 drop-shadow-[0_6px_8px_rgb(17_17_17/0.18)] sm:h-16 sm:w-16"
       />
       <p className="text-left text-[13px] leading-snug sm:text-[15px]">
         <span className="font-semibold">{PEIXARIA.cliente}</span>

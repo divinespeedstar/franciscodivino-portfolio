@@ -1,14 +1,21 @@
 import { MotionConfig } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Abertura } from "./Abertura";
 import { Capitulos } from "./Capitulos";
 import { WHATSAPP_SITE } from "./data";
 import { PeixariaCapitulo } from "./PeixariaChapter";
+import { Rodape } from "./Rodape";
 
 /* Direção "Feira Remix", v1: topo com a prova na primeira tela, Peixaria em
    150vh e casos 02–06 em blocos estáticos. Página separada do site atual. */
 
 export default function Prototipo() {
+  // Só o menu e o topo vão no HTML pronto do build. O resto depende do tamanho
+  // da tela e de "reduzir movimento", então entra depois que o React assume.
+  const [montado, setMontado] = useState(false);
+  useEffect(() => setMontado(true), []);
+
   return (
     <MotionConfig reducedMotion="user">
       <SprayFilter />
@@ -16,9 +23,14 @@ export default function Prototipo() {
         <Nav />
         <main>
           <Abertura />
-          <PeixariaCapitulo />
-          <Capitulos />
+          {montado && (
+            <>
+              <PeixariaCapitulo />
+              <Capitulos />
+            </>
+          )}
         </main>
+        {montado && <Rodape />}
       </div>
     </MotionConfig>
   );
@@ -48,6 +60,7 @@ function Nav() {
           <a href="#peixaria" className="transition-colors hover:text-tinta">Casos</a>
           <a href="#reels" className="transition-colors hover:text-tinta">Reels</a>
           <a href="#sistemas" className="transition-colors hover:text-tinta">Sistemas</a>
+          <a href="#contato" className="transition-colors hover:text-tinta">Contato</a>
         </div>
         <a
           href={WHATSAPP_SITE}

@@ -8,7 +8,7 @@ export default {
         kanit: ["Kanit", "sans-serif"],
         bricolage: ['"Bricolage Grotesque Variable"', "system-ui", "sans-serif"],
         caveat: ["Caveat", "cursive"],
-        mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       // Paleta "Feira Remix" (protótipo do novo design).
       colors: {

@@ -121,6 +121,14 @@ a {
   }
 }
 
+/* O adesivo da prova espera escondido até a animação do topo começar. Com
+   "reduzir movimento" ele já nasce visível no cartão, sem depender de JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .adesivo-prova {
+    opacity: 0;
+  }
+}
+
 /* Faixa de luz (流光) só no CTA principal. */
 @property --angulo {
   syntax: "<angle>";
