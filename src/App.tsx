@@ -25,18 +25,27 @@ import {
   useEffect,
   useRef,
 } from "react";
+import {
+  INSTAGRAM,
+  INSTAGRAM_HANDLE,
+  TELEFONE,
+  WHATSAPP_NUMERO,
+  WHATSAPP_SITE,
+  whatsappCom,
+} from "./contato";
 
 const BRAND = {
-  name: "Meu Portfolio",
+  name: "Francisco Divino",
   person: "Francisco Divino",
-  handle: "@franciscodivinoo",
-  whatsapp: "https://wa.me/5591984105852",
+  handle: INSTAGRAM_HANDLE,
+  telefone: TELEFONE,
+  whatsapp: WHATSAPP_SITE,
 };
 
 const marqueeItems = [
   {
-    title: "IA Marketing",
-    metric: "estratégia smart",
+    title: "Fotos com IA",
+    metric: "cardápio da Ice Pop",
     image: "/visuals/ai-command-center.svg",
   },
   {
@@ -46,7 +55,7 @@ const marqueeItems = [
   },
   {
     title: "WhatsApp IA",
-    metric: "24h vendendo",
+    metric: "aviso de entrega",
     image: "/visuals/whatsapp-automation.svg",
   },
   {
@@ -155,12 +164,16 @@ const services = [
 const projects = [
   {
     number: "01",
-    category: "Delivery",
-    name: "Motor de pedidos",
-    result: "cardápio, WhatsApp e campanhas no mesmo funil",
+    category: "Restaurante",
+    name: "Peixaria Tempero & Cia",
+    result: "sistema completo: PDV, mesas e comandas, cardápio digital e iFood",
+    metric: "1.265 pedidos pagos em 30 dias = R$ 87.085,92",
+    source: "registro de 20/09/2026",
+    message:
+      "Oi Francisco, vi o caso da Peixaria Tempero & Cia no seu site e quero um sistema assim.",
     leftTop: "Cardápio digital",
-    leftBottom: "Bot de pedidos",
-    right: "Painel delivery",
+    leftBottom: "Mesas e comandas",
+    right: "Painel + iFood",
     visuals: {
       leftTop: "/visuals/restaurant-growth.svg",
       leftBottom: "/visuals/whatsapp-automation.svg",
@@ -170,12 +183,16 @@ const projects = [
   },
   {
     number: "02",
-    category: "Sistemas",
-    name: "App sob medida",
-    result: "processos, clientes e vendas dentro de uma plataforma",
-    leftTop: "Mobile app",
-    leftBottom: "Sistema web",
-    right: "Operação com IA",
+    category: "IA para restaurantes",
+    name: "Magic Food",
+    result: "app próprio que gera fotos e vídeos de comida com IA",
+    metric: "24 usuários e 3.034 gerações",
+    source: "registro de 12/11/2026",
+    message:
+      "Oi Francisco, vi o Magic Food no seu site e quero fotos e vídeos com IA para o meu negócio.",
+    leftTop: "Fotos com IA",
+    leftBottom: "Agente no chat",
+    right: "Vídeos de comida",
     visuals: {
       leftTop: "/visuals/mobile-app.svg",
       leftBottom: "/visuals/crm-ai.svg",
@@ -185,19 +202,38 @@ const projects = [
   },
   {
     number: "03",
-    category: "Marketing IA",
-    name: "Funil inteligente",
-    result: "tráfego, CRM, disparos e análise conectados por dados",
-    leftTop: "Tráfego pago",
-    leftBottom: "E-mail + WhatsApp",
-    right: "CRM inteligente",
+    category: "Loja online",
+    name: "SK Store",
+    result: "e-commerce de peças de celular sincronizado com o ERP da loja",
+    metric: "958 produtos sincronizados",
+    source: "levantamento de 24/11/2026",
+    message:
+      "Oi Francisco, vi o caso da SK Store no seu site e quero uma loja online assim.",
+    leftTop: "Loja online",
+    leftBottom: "Estoque do ERP",
+    right: "Catálogo B2B",
     visuals: {
-      leftTop: "/visuals/mass-dispatch.svg",
-      leftBottom: "/visuals/email-funnel.svg",
-      right: "/visuals/crm-ai.svg",
+      leftTop: "/visuals/mobile-app.svg",
+      leftBottom: "/visuals/crm-ai.svg",
+      right: "/visuals/delivery-stack.svg",
     },
     colors: ["#ffe259", "#ff5f6d", "#65d6ce"],
   },
+];
+
+// Os 11 clientes reais (research_notes/.../projetos_reais_inventario.md).
+const clientes = [
+  "Peixaria Tempero & Cia",
+  "Magic Food",
+  "Ice Pop",
+  "Brasilmar",
+  "De'la Cruz Barbearia",
+  "Villa Barbearia",
+  "Villa Cosméticos",
+  "SK Store",
+  "Araújo Joias",
+  "Top Cell",
+  "Coisas di Criança",
 ];
 
 const navItems = [
@@ -391,10 +427,16 @@ function ContactButton({ label = "Falar com Francisco" }: { label?: string }) {
   );
 }
 
-function LiveProjectButton() {
+function LiveProjectButton({ message, client }: { message: string; client: string }) {
   return (
-    <a className="live-button" href="#contato">
-      Ver estratégia
+    <a
+      className="live-button"
+      href={whatsappCom(message)}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Ver o caso ${client} no WhatsApp`}
+    >
+      Ver o caso
       <ArrowUpRight size={18} strokeWidth={2.4} aria-hidden="true" />
     </a>
   );
@@ -486,8 +528,11 @@ function HeroSection() {
         delay={0.15}
         y={40}
       >
-        <h1 className="hero-heading w-full whitespace-nowrap text-center text-5xl font-black uppercase leading-none sm:text-7xl md:text-[6rem] lg:text-[8rem] xl:text-[10rem]">
-          Meu Portfolio
+        {/* Duas linhas no celular e no tablet; uma linha só a partir de 1024 px,
+            para o nome não cobrir o rosto na foto. */}
+        <h1 className="hero-heading w-full whitespace-nowrap text-center text-5xl font-black uppercase leading-[0.95] sm:text-7xl md:text-[6rem] lg:text-[5.5rem] lg:leading-none xl:text-[7rem]">
+          <span className="block lg:inline">Francisco</span>{" "}
+          <span className="block lg:inline">Divino</span>
         </h1>
       </FadeIn>
 
@@ -506,11 +551,19 @@ function HeroSection() {
           delay={0.35}
           y={20}
         >
-          Francisco Divino une marketing digital, IA, apps e automações para
-          vender mais na era digital.
+          Sistemas, robôs de WhatsApp e Reels com IA para lojas e restaurantes
+          de Castanhal e Belém.
         </FadeIn>
-        <FadeIn delay={0.5} y={20}>
+        <FadeIn
+          className="flex flex-col items-start gap-3 sm:items-end"
+          delay={0.5}
+          y={20}
+        >
           <ContactButton />
+          <p className="max-w-[320px] text-xs font-light leading-snug text-[#D7E2EA]/80 sm:text-right sm:text-sm">
+            Peixaria Tempero &amp; Cia: 1.265 pedidos pagos em 30 dias pelo
+            sistema.
+          </p>
         </FadeIn>
       </div>
     </section>
@@ -716,7 +769,7 @@ function AboutSection() {
           F. Divino
         </FadeIn>
         <div className="flex flex-col items-center gap-16 sm:gap-20 md:gap-24">
-          <AnimatedText text="Francisco Divino é um especialista da era digital: cria apps, sistemas, automações com IA e estratégias completas de marketing digital. A diferença está em unir tecnologia, copy, tráfego, WhatsApp, e-mail, dados e operação para dar mais velocidade, clareza e chance real de resultado para qualquer negócio." />
+          <AnimatedText text="Francisco Divino atende o comércio do Pará. Fez o sistema de mesas, caixa e iFood da Peixaria Tempero & Cia, o app de agendamento da De'la Cruz Barbearia, a loja online da Villa Cosméticos ligada ao caixa, o app do entregador da Brasilmar e os Reels com IA da SK Store, da Top Cell e da Coisas di Criança." />
           <ContactButton label="Falar com Francisco" />
         </div>
       </div>
@@ -835,14 +888,20 @@ function ProjectCard({
             {project.category}
           </span>
           <div>
-            <h3 className="text-3xl font-black uppercase leading-none text-[#D7E2EA] sm:text-5xl md:text-6xl lg:text-7xl">
+            <h3 className="text-3xl font-black uppercase leading-none text-[#D7E2EA] sm:text-5xl lg:text-6xl">
               {project.name}
             </h3>
             <p className="mt-3 text-base font-light uppercase tracking-[0.18em] text-[#D7E2EA]/70">
               {project.result}
             </p>
+            <p className="mt-4 text-xl font-bold leading-tight text-[#ccff00] sm:text-2xl">
+              {project.metric}
+            </p>
+            <p className="mt-1 text-xs uppercase tracking-[0.2em] text-[#D7E2EA]/60">
+              {project.source}
+            </p>
           </div>
-          <LiveProjectButton />
+          <LiveProjectButton message={project.message} client={project.name} />
         </div>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-[0.42fr_0.58fr]">
@@ -907,26 +966,37 @@ function ContactSection() {
             Próximo passo
           </p>
           <h2 className="text-5xl font-black uppercase leading-none sm:text-7xl md:text-8xl lg:text-[8rem]">
-            Vamos criar sua máquina de vendas com IA.
+            Quer um sistema como o da Peixaria?
           </h2>
         </FadeIn>
         <FadeIn className="flex flex-col gap-8" delay={0.12}>
           <p className="max-w-xl text-base font-light leading-relaxed opacity-70 sm:text-xl md:text-2xl">
-            Conte sobre seu negócio, desafio e meta. Francisco D. analisa o
-            caminho mais inteligente entre tecnologia, marketing, automação e
-            vendas para fazer sua empresa competir em outro nível.
+            Mande uma mensagem contando o que a sua loja vende e onde trava hoje:
+            pedido, agenda, estoque ou divulgação. Francisco responde pelo
+            WhatsApp com o que já fez para um negócio parecido.
           </p>
           <div className="flex flex-wrap gap-4">
             <ContactButton label="Chamar Francisco" />
           </div>
+          <p className="text-sm font-light opacity-70">
+            Ou ligue: <a className="font-medium underline" href={`tel:+${WHATSAPP_NUMERO}`}>{BRAND.telefone}</a>
+          </p>
         </FadeIn>
       </div>
-      <footer className="mx-auto mt-20 flex max-w-7xl flex-col justify-between gap-4 border-t border-black/15 pt-8 text-sm uppercase tracking-[0.24em] opacity-60 sm:flex-row">
+      <div className="mx-auto mt-16 max-w-7xl border-t border-black/15 pt-8">
+        <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] opacity-60">
+          Clientes atendidos
+        </p>
+        <p className="text-base font-light leading-relaxed opacity-80 sm:text-lg">
+          {clientes.join(" · ")}
+        </p>
+      </div>
+      <footer className="mx-auto mt-12 flex max-w-7xl flex-col justify-between gap-4 border-t border-black/15 pt-8 text-sm uppercase tracking-[0.24em] opacity-60 sm:flex-row">
         <span>{BRAND.name}</span>
-        <span>{BRAND.person} / IA / Apps / Marketing</span>
+        <span>Sistemas · WhatsApp com IA · Reels · Castanhal e Belém (PA)</span>
         <a
           className="flex items-center gap-2 transition-opacity hover:opacity-70"
-          href="https://instagram.com/franciscodivinoo"
+          href={INSTAGRAM}
           target="_blank"
           rel="noreferrer"
         >
