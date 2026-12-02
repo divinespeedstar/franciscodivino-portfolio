@@ -1,8 +1,9 @@
 import { createServer, defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 
-// Grava o menu e o topo do protótipo já renderizados dentro do #root, para a
-// primeira tela não esperar o JavaScript. Só no build e só no prototipo.html.
+// Grava o menu e o topo do site já renderizados dentro do #root, para a
+// primeira tela não esperar o JavaScript. Só no build e só na raiz (index.html),
+// que desde a v2 é o site de verdade.
 function prerenderPrototipo(): Plugin {
   return {
     name: "prerender-prototipo",
@@ -10,7 +11,7 @@ function prerenderPrototipo(): Plugin {
     transformIndexHtml: {
       order: "post",
       async handler(html, ctx) {
-        if (!/\/prototipo\.html$/.test(ctx.path)) return html;
+        if (!/\/index\.html$/.test(ctx.path)) return html;
         const servidor = await createServer({
           configFile: false,
           mode: "production",
@@ -23,7 +24,7 @@ function prerenderPrototipo(): Plugin {
         try {
           const { renderizar } = await servidor.ssrLoadModule("/src/prototipo/prerender.tsx");
           const vazio = '<div id="root"></div>';
-          if (html.indexOf(vazio) < 0) throw new Error("prerender: #root vazio não encontrado em prototipo.html");
+          if (html.indexOf(vazio) < 0) throw new Error("prerender: #root vazio não encontrado em index.html");
           let pronto = html.replace(vazio, () => `<div id="root">${renderizar()}</div>`);
           // O LCP é o nome no topo: ele espera a fonte variável (latin), que o
           // navegador só descobre depois de ler o CSS. Pré-carregar corta essa espera.
@@ -50,8 +51,8 @@ export default defineConfig({
   plugins: [react(), prerenderPrototipo()],
   build: {
     rollupOptions: {
-      // Duas páginas: o site atual (index.html) e o protótipo do novo design
-      // (prototipo.html), para comparar lado a lado sem quebrar o que está no ar.
+      // A raiz (index.html) é o site. prototipo.html só redireciona para ela,
+      // para quem guardou o link do tempo em que o novo design era uma página à parte.
       // Caminhos relativos à raiz do projeto.
       input: {
         main: "index.html",
