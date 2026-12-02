@@ -2,13 +2,16 @@ import { MotionConfig } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Abertura } from "./Abertura";
+import { CapSistemas } from "./CapSistemas";
+import { CapSites } from "./CapSites";
 import { Capitulos } from "./Capitulos";
-import { WHATSAPP_SITE } from "./data";
+import { MENU, WHATSAPP_SITE } from "./conteudo";
 import { PeixariaCapitulo } from "./PeixariaChapter";
 import { Rodape } from "./Rodape";
 
-/* Direção "Feira Remix", v1: topo com a prova na primeira tela, Peixaria em
-   150vh e casos 02–06 em blocos estáticos. Página separada do site atual. */
+/* Direção "Feira Remix", v2: revista de trabalhos em capítulos, um gesto por
+   capítulo, tudo com material real (procedência em reports/v2-inventario.md).
+   Página separada do site atual. */
 
 export default function Prototipo() {
   // Só o menu e o topo vão no HTML pronto do build. O resto depende do tamanho
@@ -26,6 +29,8 @@ export default function Prototipo() {
           {montado && (
             <>
               <PeixariaCapitulo />
+              <CapSites />
+              <CapSistemas />
               <Capitulos />
             </>
           )}
@@ -57,10 +62,11 @@ function Nav() {
           <span className="hidden text-[15px] sm:inline">Francisco Divino</span>
         </a>
         <div className="hidden items-center gap-6 text-[14px] text-tinta/70 md:flex">
-          <a href="#peixaria" className="transition-colors hover:text-tinta">Casos</a>
-          <a href="#reels" className="transition-colors hover:text-tinta">Reels</a>
-          <a href="#sistemas" className="transition-colors hover:text-tinta">Sistemas</a>
-          <a href="#contato" className="transition-colors hover:text-tinta">Contato</a>
+          {MENU.map((item) => (
+            <a key={item.href} href={item.href} className="transition-colors hover:text-tinta">
+              {item.rotulo}
+            </a>
+          ))}
         </div>
         <a
           href={WHATSAPP_SITE}

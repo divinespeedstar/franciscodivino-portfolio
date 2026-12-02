@@ -1,6 +1,6 @@
 import { useAnimationFrame } from "framer-motion";
 import { RefObject, useEffect, useRef } from "react";
-import { stickers } from "./data";
+import { stickers } from "./conteudo";
 
 type Props = {
   /** Palco quadrado da foto: o anel se mede por ele. */
@@ -94,7 +94,16 @@ export function OrbitRing({ stage, animado }: Props) {
             data-depth="near"
             style={{ opacity: 0 }}
           >
-            <img src={sticker.src} alt="" width={180} height={180} decoding="async" draggable={false} />
+            <img
+              src={sticker.src}
+              alt=""
+              width={180}
+              height={180}
+              decoding="async"
+              draggable={false}
+              // Decoração: não disputa banda com a fonte e a foto do topo.
+              {...{ fetchpriority: "low" }}
+            />
           </div>
         ))}
       </div>

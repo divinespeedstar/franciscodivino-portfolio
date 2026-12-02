@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { ReactNode } from "react";
-import { MAGIC_FOOD, SK_STORE, whatsappCom } from "./data";
+import { MAGIC_FOOD, whatsappCom } from "./conteudo";
 
 /* Capítulos 02 a 06: blocos estáticos, sem trilho de rolagem, só com material
    real dos clientes. Números apenas os do inventário; onde não há número, o
@@ -12,8 +12,7 @@ export function Capitulos() {
       <Reels />
       <IcePop />
       <MagicFood />
-      <SkStore />
-      <Sistemas />
+
     </>
   );
 }
@@ -186,59 +185,3 @@ function MagicFood() {
   );
 }
 
-function SkStore() {
-  return (
-    <section className="bg-papel px-5 py-20 sm:px-10 sm:py-24" aria-label="SK Store">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[1fr_auto]">
-        <Cabecalho numero="05" rotulo="SK Store · 3 cidades" titulo="Loja online ligada ao estoque da loja física.">
-          E-commerce de peças e conserto de celular sincronizado com o ERP da SK Store, com área para revendedores
-          (B2B). O que entra no estoque da loja aparece no site.
-        </Cabecalho>
-        <div className="flex items-center gap-5 rounded-[28px] bg-white p-6 ring-1 ring-tinta/10">
-          <img src="/visuals/adesivos-3d/skstore-celular.webp" alt="" width={180} height={180} loading="lazy" className="h-24 w-24" />
-          <div>
-            <p className="titulo-capitulo text-[clamp(3rem,8vw,5rem)] leading-none text-rio">{SK_STORE.produtos}</p>
-            <p className="mt-1 text-lg font-semibold">produtos sincronizados</p>
-          </div>
-        </div>
-      </div>
-      <div className="mx-auto max-w-6xl">
-        <BotaoCaso mensagem="Oi Francisco, vi o caso da SK Store no seu site e quero uma loja online assim.">
-          Quero uma loja assim
-        </BotaoCaso>
-      </div>
-    </section>
-  );
-}
-
-const sistemas = [
-  { cliente: "Brasilmar", oque: "Pedidos de água, gás e gelo: loja, painel, app do entregador, rastreio e aviso automático no WhatsApp.", adesivo: "brasilmar-moto" },
-  { cliente: "De'la Cruz Barbearia", oque: "App de agendamento e gestão: caixa, comissões, painel do barbeiro e lembretes no WhatsApp.", adesivo: "delacruz-tesoura" },
-  { cliente: "Villa Barbearia", oque: "App de agendamento para 4 barbeiros, com área da equipe, comissões e notificações.", adesivo: "villa-cadeira" },
-  { cliente: "Villa Cosméticos", oque: "Loja online de perfumes com checkout e estoque integrado ao caixa da loja.", adesivo: "villa-perfume" },
-  { cliente: "Araújo Joias", oque: "Catálogo de 240 peças com pedido pelo WhatsApp e filme de lançamento.", adesivo: "araujo-aliancas" },
-];
-
-function Sistemas() {
-  return (
-    <section id="sistemas" className="bg-white px-5 py-20 sm:px-10 sm:py-24" aria-label="Apps e sistemas sob medida">
-      <div className="mx-auto max-w-6xl">
-        <Cabecalho numero="06" rotulo="Apps e sistemas" titulo="Feito sob medida para a operação de cada loja." />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {sistemas.map((item) => (
-            <li key={item.cliente} className="flex gap-4 rounded-[24px] bg-papel p-5 ring-1 ring-tinta/10">
-              <img src={`/visuals/adesivos-3d/${item.adesivo}.webp`} alt="" width={180} height={180} loading="lazy" className="h-16 w-16 shrink-0" />
-              <div>
-                <p className="text-lg font-semibold">{item.cliente}</p>
-                <p className="mt-1 text-[15px] leading-snug text-tinta/75">{item.oque}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <BotaoCaso mensagem="Oi Francisco, vi os apps e sistemas no seu site e quero um para o meu negócio.">
-          Quero um sistema para minha loja
-        </BotaoCaso>
-      </div>
-    </section>
-  );
-}

@@ -11,7 +11,7 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { pratos } from "./data";
+import { pratos } from "./conteudo";
 
 /* Interface ilustrativa baseada no sistema real da Peixaria Tempero & Cia.
    Os nomes de pratos e as telas existem no sistema; as quantidades mostradas

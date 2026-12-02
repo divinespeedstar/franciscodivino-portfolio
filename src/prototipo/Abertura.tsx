@@ -1,7 +1,7 @@
 import { useAnimate, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { adesivoPeixaria, OFERTA, PEIXARIA, TELEFONE, whatsappCom } from "./data";
+import { adesivoPeixaria, OFERTA, PEIXARIA, TELEFONE, whatsappCom } from "./conteudo";
 import { OrbitRing } from "./OrbitRing";
 
 /* Topo: nome, oferta, CTA e a prova na primeira tela.
@@ -30,7 +30,7 @@ function Topo({ animado }: { animado: boolean }) {
   return (
     <section
       id="topo"
-      className="quadriculado relative overflow-clip bg-papel px-5 pb-12 pt-20 sm:px-8 lg:min-h-[100svh] lg:pb-16 lg:pt-28"
+      className="quadriculado relative overflow-clip bg-papel px-5 pb-20 pt-20 sm:px-8 lg:min-h-[100svh] lg:pb-24 lg:pt-28"
       aria-labelledby="topo-titulo"
     >
       <div className="mx-auto grid max-w-6xl items-center gap-x-12 gap-y-5 lg:grid-cols-[1fr_minmax(0,520px)] lg:grid-rows-[auto_auto]">
@@ -79,8 +79,7 @@ function Foto() {
           width={1024}
           height={1536}
           className="aspect-[3/4] h-auto w-full object-cover object-top"
-          // React 18 só repassa o atributo em minúsculas.
-          {...{ fetchpriority: "high" }}
+          // Sem prioridade alta: o LCP é o nome (texto), que espera a fonte.
         />
       </picture>
     </div>

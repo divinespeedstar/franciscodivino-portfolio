@@ -9,7 +9,7 @@ import {
 } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ReactNode, useEffect, useRef, useState } from "react";
-import { PEIXARIA, whatsappCom } from "./data";
+import { PEIXARIA, whatsappCom } from "./conteudo";
 import { useFaixa } from "./useFaixa";
 import { CamadaCaixa, CamadaCardapio, CamadaIfood, CamadaMesas, DashboardTop } from "./PeixariaMock";
 
@@ -74,7 +74,7 @@ function Numero() {
 function Cabecalho() {
   return (
     <div className="px-5 text-center">
-      <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-nevoa sm:text-xs">Caso 01 · {PEIXARIA.cliente}</p>
+      <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-nevoa sm:text-xs">01 · {PEIXARIA.cliente}</p>
       <h2 id="peixaria-titulo" className="titulo-capitulo mx-auto mt-2 max-w-[22ch] text-[clamp(1.5rem,3.6vw,2.6rem)] text-papel">
         Mesas, caixa, cardápio e iFood num sistema só.
       </h2>
@@ -114,8 +114,8 @@ function PeixariaAnimada() {
     <section
       ref={secaoRef}
       id="peixaria"
-      className="relative bg-breu text-papel"
-      style={{ height: `${ALTURA_VH}vh` }}
+      className="secao relative -mt-12 rounded-t-[44px] bg-breu text-papel sm:rounded-t-[60px]"
+      style={{ height: `${ALTURA_VH}vh`, zIndex: 2 }}
       aria-labelledby="peixaria-titulo"
     >
       <div className="sticky top-0 flex h-[100svh] min-h-[600px] flex-col items-center gap-3 overflow-clip pt-20 sm:gap-5 sm:pt-24">
@@ -157,7 +157,7 @@ function PeixariaAnimada() {
             </motion.div>
           </motion.div>
         </div>
-        <div className="flex flex-col items-center gap-2 px-5 pb-6">
+        <div className="flex flex-col items-center gap-2 px-5 pb-16">
           <a
             href={whatsappCom(MENSAGEM)}
             target="_blank"
@@ -224,7 +224,7 @@ function Etiqueta({
 export function PeixariaEstatica() {
   const compacto = useCompacto();
   return (
-    <section id="peixaria" className="bg-breu px-5 py-20 text-papel sm:px-10" aria-labelledby="peixaria-titulo">
+    <section id="peixaria" className="secao relative z-[2] -mt-12 rounded-t-[44px] bg-breu px-5 pb-24 pt-20 text-papel sm:rounded-t-[60px] sm:px-10" aria-labelledby="peixaria-titulo">
       <Cabecalho />
       <div className="mt-8">
         <Numero />

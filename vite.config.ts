@@ -24,7 +24,19 @@ function prerenderPrototipo(): Plugin {
           const { renderizar } = await servidor.ssrLoadModule("/src/prototipo/prerender.tsx");
           const vazio = '<div id="root"></div>';
           if (html.indexOf(vazio) < 0) throw new Error("prerender: #root vazio não encontrado em prototipo.html");
-          return html.replace(vazio, () => `<div id="root">${renderizar()}</div>`);
+          let pronto = html.replace(vazio, () => `<div id="root">${renderizar()}</div>`);
+          // O LCP é o nome no topo: ele espera a fonte variável (latin), que o
+          // navegador só descobre depois de ler o CSS. Pré-carregar corta essa espera.
+          const fonte = Object.keys(ctx.bundle ?? {}).filter((nome: string) =>
+            /bricolage-grotesque-latin-standard-normal.*\.woff2$/.test(nome),
+          )[0];
+          if (fonte) {
+            pronto = pronto.replace(
+              "</title>",
+              () => `</title>\n    <link rel="preload" href="/${fonte}" as="font" type="font/woff2" crossorigin />`,
+            );
+          }
+          return pronto;
         } finally {
           await servidor.close();
         }

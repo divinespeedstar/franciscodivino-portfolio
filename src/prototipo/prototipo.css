@@ -196,3 +196,46 @@ a {
     transition: none;
   }
 }
+
+/* ───────────── v2 ───────────── */
+
+/* Capítulo que sobe sobre o anterior: sombra só para cima. */
+.secao {
+  box-shadow: 0 -22px 44px -26px rgb(17 17 17 / 0.45);
+}
+
+/* Cursores nomeados: a trilha anda em % do palco (o wrapper ocupa o palco todo). */
+.cursor-trilha {
+  will-change: transform;
+}
+.cursor-trilha-1 {
+  animation: trilha-1 7s ease-in-out infinite;
+}
+.cursor-trilha-2 {
+  animation: trilha-2 8.5s ease-in-out infinite;
+}
+.cursor-trilha-3 {
+  animation: trilha-3 9s ease-in-out infinite;
+}
+@keyframes trilha-1 {
+  0%, 100% { transform: translate(10%, 72%); }
+  40% { transform: translate(40%, 38%); }
+  50% { transform: translate(42%, 40%) scale(0.9); }
+  70% { transform: translate(24%, 22%); }
+}
+@keyframes trilha-2 {
+  0%, 100% { transform: translate(44%, 18%); }
+  35% { transform: translate(18%, 58%); }
+  45% { transform: translate(20%, 60%) scale(0.9); }
+  75% { transform: translate(42%, 80%); }
+}
+@keyframes trilha-3 {
+  0%, 100% { transform: translate(44%, 60%); }
+  50% { transform: translate(20%, 30%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-trilha-1 { animation: none; transform: translate(30%, 40%); }
+  .cursor-trilha-2 { animation: none; transform: translate(55%, 70%); }
+  .cursor-trilha-3 { animation: none; transform: translate(20%, 25%); }
+}

@@ -209,7 +209,6 @@ export const SISTEMAS: Sistema[] = [
     telas: [
       { src: v2("sis-peixaria-cardapio-mesa.webp"), w: 1400, h: 939, tipo: "impresso", legenda: "Cardápio de mesa com o QR “peça pela mesa”" },
       { src: v2("sis-peixaria-acompanhar.webp"), w: 600, h: 1298, tipo: "celular", legenda: "Acompanhar pedido, no celular do cliente" },
-      { src: v2("sis-peixaria-acesso.webp"), w: 1280, h: 800, tipo: "computador", legenda: "Entrada da equipe (o painel é fechado por senha)" },
     ],
     adesivo: kit("peixaria-painel"),
   },

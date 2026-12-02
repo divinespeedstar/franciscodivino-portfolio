@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { clientes, INSTAGRAM, INSTAGRAM_HANDLE, OFERTA, TELEFONE, WHATSAPP_NUMERO, WHATSAPP_SITE } from "./data";
+import { clientes, INSTAGRAM, INSTAGRAM_HANDLE, OFERTA, TELEFONE, WHATSAPP_NUMERO, WHATSAPP_SITE } from "./conteudo";
 
 /* Rodapé: nome, oferta, contatos e os 11 clientes em texto puro. */
 export function Rodape() {
