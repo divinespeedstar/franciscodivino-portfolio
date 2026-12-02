@@ -3,3 +3,5 @@ dist/
 .codex-*.log
 
 .vercel
+
+.env.local

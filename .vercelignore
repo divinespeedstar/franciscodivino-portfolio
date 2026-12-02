@@ -1,0 +1,6 @@
+arte/
+research_notes/
+reports/
+dist/
+node_modules/
+.env.local
