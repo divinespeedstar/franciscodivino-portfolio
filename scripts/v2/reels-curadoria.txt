@@ -1,0 +1,12 @@
+sk-store-mundo-aberto|sk-mundo|2.5
+sk-store-missao-resgate|sk-missao|3
+sk-store-tutorial-site|sk-tutorial|14
+coisas-di-crianca-natal|coisas-natal|3
+top-cell-pecas|topcell-pecas|10
+coisas-di-crianca-natal-encantado|coisas-encantado|6
+top-cell-assistencia|topcell-assist|0.3
+top-cell-black|topcell-black|0.3
+ice-pop-comercial|icepop|6
+peixaria-cardapio-novo|peixaria-cardapio|2
+araujo-joias-formatura-ia|araujo-formatura|14
+araujo-joias-historia-2-5d|araujo-historia|4

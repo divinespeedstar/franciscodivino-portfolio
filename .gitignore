@@ -9,3 +9,6 @@ arte/adesivos/work/
 
 # Saídas brutas da geração dos adesivos (os 16 PNG já versionados continuam no git)
 arte/adesivos/out/
+
+# Capturas brutas da v2 (as versões WebP ficam em public/v2)
+scripts/v2/capturas/
