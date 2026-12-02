@@ -2,6 +2,8 @@ import { MotionConfig } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Abertura } from "./Abertura";
+import { CapNumeros } from "./CapNumeros";
+import { CapReels } from "./CapReels";
 import { CapSistemas } from "./CapSistemas";
 import { CapSites } from "./CapSites";
 import { Capitulos } from "./Capitulos";
@@ -31,6 +33,8 @@ export default function Prototipo() {
               <PeixariaCapitulo />
               <CapSites />
               <CapSistemas />
+              <CapReels />
+              <CapNumeros />
               <Capitulos />
             </>
           )}

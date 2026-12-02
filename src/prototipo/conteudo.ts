@@ -311,7 +311,7 @@ export const NUMEROS: Numero[] = [
   { valor: PEIXARIA.pedidos30Dias, oque: "pedidos pagos em 30 dias", quem: PEIXARIA.cliente, fonte: `sistema da Peixaria · ${PEIXARIA.registro}` },
   { valor: PEIXARIA.faturamento30Dias, oque: "nesses mesmos 30 dias", quem: PEIXARIA.cliente, fonte: `sistema da Peixaria · ${PEIXARIA.registro}` },
   { valor: SK_STORE.produtos, oque: "produtos sincronizados com o estoque", quem: "SK Store", fonte: "integração do site com o ERP da loja" },
-  { valor: MAGIC_FOOD.geracoes, oque: "fotos e vídeos gerados por restaurantes", quem: "Magic Food", fonte: `banco do Magic Food · ${MAGIC_FOOD.registro}` },
+  { valor: MAGIC_FOOD.geracoes, oque: "gerações de foto e vídeo no app", quem: "Magic Food", fonte: `banco do Magic Food · ${MAGIC_FOOD.registro}` },
   {
     valor: ICE_POP.conversao,
     oque: `de conversão antes: ${ICE_POP.visitas} visitas → ${ICE_POP.pedidos} pedidos`,

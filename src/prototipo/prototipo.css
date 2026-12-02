@@ -239,3 +239,19 @@ a {
   .cursor-trilha-2 { animation: none; transform: translate(55%, 70%); }
   .cursor-trilha-3 { animation: none; transform: translate(20%, 25%); }
 }
+
+/* Régua milimetrada do capítulo de números: traço fino a cada 8 px, forte a cada 40 px. */
+.regua {
+  background-image:
+    repeating-linear-gradient(90deg, rgb(17 17 17 / 0.16) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(90deg, rgb(17 17 17 / 0.07) 0 1px, transparent 1px 8px);
+  background-size: 100% 14px, 100% 7px;
+  background-repeat: repeat-x;
+  background-position: 0 100%, 0 100%;
+}
+
+.numero-gigante {
+  font-variation-settings: "wdth" 75, "wght" 800, "opsz" 96;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}

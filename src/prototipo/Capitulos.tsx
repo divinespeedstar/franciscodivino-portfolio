@@ -9,8 +9,6 @@ import { MAGIC_FOOD, whatsappCom } from "./conteudo";
 export function Capitulos() {
   return (
     <>
-      <Reels />
-      <IcePop />
       <MagicFood />
 
     </>
@@ -40,100 +38,6 @@ function BotaoCaso({ mensagem, children }: { mensagem: string; children: ReactNo
       {children}
       <ArrowUpRight size={18} aria-hidden="true" />
     </a>
-  );
-}
-
-const reels = [
-  {
-    cliente: "SK Store",
-    nome: "Mundo Aberto",
-    detalhe: "Reels em estilo game para a loja de peças de celular.",
-    slug: "sk-store",
-  },
-  {
-    cliente: "Coisas di Criança",
-    nome: "Natal",
-    detalhe: "Reels de Natal com 3D e voz de IA para a loja infantil.",
-    slug: "coisas-di-crianca",
-  },
-  {
-    cliente: "Top Cell",
-    nome: "Assistência e acessórios",
-    detalhe: "Anúncio para o Meta Ads com 3D e locução de IA.",
-    slug: "top-cell",
-  },
-];
-
-function Reels() {
-  return (
-    <section id="reels" className="bg-papel px-5 py-20 sm:px-10 sm:py-24" aria-label="Reels feitos com IA">
-      <div className="mx-auto max-w-6xl">
-        <Cabecalho numero="02" rotulo="Estúdio de Reels" titulo="Reels feitos com IA, prontos para o anúncio.">
-          Vídeo 9:16 com 3D, voz e trilha feitos com IA. Toque para assistir.
-        </Cabecalho>
-        <ul className="mt-10 grid gap-5 sm:grid-cols-3">
-          {reels.map((reel) => (
-            <li key={reel.slug} className="rounded-[28px] bg-white p-3 ring-1 ring-tinta/10">
-              <video
-                className="aspect-[9/16] w-full rounded-[20px] bg-breu object-cover"
-                src={`/visuals/reels/${reel.slug}.mp4`}
-                poster={`/visuals/reels/${reel.slug}.webp`}
-                controls
-                muted
-                playsInline
-                loop
-                preload="none"
-                width={540}
-                height={960}
-                aria-label={`Reels ${reel.nome}, ${reel.cliente}`}
-              />
-              <p className="mt-3 px-2 text-lg font-semibold">{reel.cliente}</p>
-              <p className="px-2 pb-2 text-[15px] leading-snug text-tinta/75">{reel.detalhe}</p>
-            </li>
-          ))}
-        </ul>
-        <BotaoCaso mensagem="Oi Francisco, vi os Reels no seu site e quero um vídeo assim para a minha loja.">
-          Quero um Reels assim
-        </BotaoCaso>
-      </div>
-    </section>
-  );
-}
-
-const pares = [
-  { slug: "icepop-cheese", nome: "Cheese" },
-  { slug: "icepop-sorvete", nome: "Sorvete 1 litro" },
-  { slug: "icepop-batata", nome: "Batata frita" },
-];
-
-function IcePop() {
-  return (
-    <section className="bg-white px-5 py-20 sm:px-10 sm:py-24" aria-label="Ice Pop: fotos do cardápio com IA">
-      <div className="mx-auto max-w-6xl">
-        <Cabecalho numero="03" rotulo="Ice Pop · Castanhal" titulo="O mesmo lanche, a foto refeita com IA.">
-          As fotos do cardápio da Ice Pop no iFood foram refeitas com IA: fundo limpo, produto em destaque e sem arte
-          por cima. Também fiz as capas do iFood e do Facebook e um comercial para o Meta Ads.
-        </Cabecalho>
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {pares.map((par) => (
-            <li key={par.slug} className="overflow-hidden rounded-[24px] bg-papel ring-1 ring-tinta/10">
-              <img
-                src={`/visuals/casos/${par.slug}.webp`}
-                alt={`${par.nome} da Ice Pop: foto antes, à esquerda, e depois, à direita`}
-                width={612}
-                height={300}
-                loading="lazy"
-                className="h-auto w-full"
-              />
-              <p className="px-4 py-3 font-semibold">{par.nome}</p>
-            </li>
-          ))}
-        </ul>
-        <BotaoCaso mensagem="Oi Francisco, vi as fotos da Ice Pop no seu site e quero fotos assim no meu cardápio.">
-          Quero fotos assim
-        </BotaoCaso>
-      </div>
-    </section>
   );
 }
 

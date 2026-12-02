@@ -39,7 +39,7 @@ export function Secao({
     <section
       id={id}
       aria-label={rotulo}
-      className={`secao relative -mt-12 rounded-t-[44px] sm:rounded-t-[60px] ${TONS[tom]} ${className}`}
+      className={`secao relative -mt-12 overflow-x-clip rounded-t-[44px] sm:rounded-t-[60px] ${TONS[tom]} ${className}`}
       style={{ zIndex: z, ...style }}
     >
       {children}
