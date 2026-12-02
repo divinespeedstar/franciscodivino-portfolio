@@ -11,7 +11,7 @@ import { useFaixa } from "./useFaixa";
 
 export function CapNumeros() {
   return (
-    <Secao id="numeros" tom="jambu" z={6} rotulo="Números com fonte" className="px-5 pb-24 pt-24 sm:px-8 sm:pt-28">
+    <Secao id="numeros" tom="jambu" z={6} rotulo="Números com fonte" className="halftone px-5 pb-24 pt-24 sm:px-8 sm:pt-28">
       <div className="mx-auto max-w-6xl">
         <Cabecalho numero="05" rotulo="Tráfego e resultado" titulo="Só número que eu consigo mostrar a fonte.">
           Cada número abaixo saiu do sistema ou do painel do cliente, com a data do registro. O que eu ainda não posso

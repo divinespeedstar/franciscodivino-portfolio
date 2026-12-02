@@ -329,23 +329,26 @@ export const PLATAFORMAS = [
 
 /* ───────────── 06 · Magic Food ───────────── */
 
+export const MF_AGENTE =
+  "O Agente Mágico conversa com o dono do restaurante sobre Instagram, iFood e promoção. Quando ele pede, o agente monta a campanha: posts, legendas e fotos no tom da loja.";
+
 export const MF = {
   telas: [
     { src: v2("mf-inicio-celular.webp"), w: 600, h: 1298, legenda: "Início" },
     { src: v2("mf-criar-foto-celular.webp"), w: 600, h: 1298, legenda: "Criar foto" },
   ],
   computador: { src: v2("mf-inicio-computador.webp"), w: 1280, h: 800 },
-  pares: [
-    { antes: v2("mf-burger-antes.webp"), depois: v2("mf-burger-depois.webp"), aw: 600, ah: 600, nome: "Hambúrguer" },
-    { antes: v2("mf-cenario-3-antes.webp"), depois: v2("mf-cenario-3-depois.webp"), aw: 600, ah: 489, nome: "Lanche com fritas" },
-    { antes: v2("mf-cenario-5-antes.webp"), depois: v2("mf-cenario-5-depois.webp"), aw: 600, ah: 801, nome: "Camarão empanado" },
-  ],
+  pares: [{ antes: v2("mf-burger-antes.webp"), depois: v2("mf-burger-depois.webp"), aw: 600, ah: 600, nome: "Hambúrguer" }],
+
   fotoViraVideo: { mp4: v2("mf-foto-vira-video.mp4"), poster: v2("mf-foto-vira-video.webp") },
   comercial: { mp4: v2("mf-comercial-pizza.mp4"), poster: v2("mf-comercial-pizza.webp") },
   mascote: { mp4: v2("mf-mascote-agente.mp4"), poster: v2("mf-mascote-agente.webp") },
 };
 
 /* ───────────── 07 · Projetos pessoais ───────────── */
+
+// Arquivos em public/visuals/adesivos-3d (gerados por arte/adesivos).
+export const KIT_ADESIVOS = 16;
 
 export const PESSOAIS = {
   folhaAdesivos: { src: v2("pessoal-folha-adesivos.webp"), w: 1400, h: 1525 },
@@ -366,9 +369,9 @@ export const SERVICOS = [
 /* ───────────── 09 · Stack (só o que está no código dos projetos) ───────────── */
 
 export const STACK = [
+  "Remotion", "Three.js", "React Three Fiber", "ElevenLabs", "Dreamina (Seedance, Seedream)",
   "React", "Vite", "TypeScript", "Supabase", "Cloudflare Workers", "Vercel",
-  "Remotion", "Three.js", "React Three Fiber", "ElevenLabs", "Seedance", "Seedream",
-  "Gemini", "GPT Image", "Claude Code", "Codex", "Python", "ffmpeg", "Playwright",
+  "Python", "ffmpeg", "Playwright", "Claude Code", "Codex",
 ];
 
 /* ───────────── Sobre ───────────── */

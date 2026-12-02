@@ -22,7 +22,7 @@ type MockProps = { compact: boolean };
 const canais = {
   mesa: "bg-rio text-white",
   whatsapp: "bg-[#25D366] text-tinta",
-  ifood: "bg-urucum text-white",
+  ifood: "bg-urucum-texto text-white",
   balcao: "bg-tinta text-papel",
 } as const;
 
@@ -44,9 +44,9 @@ const mesas = Array.from({ length: 20 }, (_, index) => {
 });
 
 const corMesa = {
-  livre: "bg-papel text-tinta/50 border border-tinta/10",
+  livre: "bg-papel text-tinta/70 border border-tinta/10",
   ocupada: "bg-rio text-white",
-  conta: "bg-urucum text-white",
+  conta: "bg-urucum-texto text-white",
 } as const;
 
 export function DashboardTop({ compact, live }: MockProps & { live: boolean }) {
@@ -98,7 +98,7 @@ export function DashboardTop({ compact, live }: MockProps & { live: boolean }) {
             {compact && <img src="/visuals/adesivos/peixaria-logo.webp" alt="" className="h-9 w-9" />}
             <div>
               <p className={`${compact ? "text-[17px]" : "text-[22px]"} font-bold leading-none`}>Pedidos ao vivo</p>
-              <p className="mt-1 font-mono text-[10px] text-tinta/50">salão + delivery · tudo no mesmo painel</p>
+              <p className="mt-1 font-mono text-[10px] text-tinta/70">salão + delivery · tudo no mesmo painel</p>
             </div>
           </div>
           <span className="flex items-center gap-1.5 rounded-full bg-tinta px-3 py-1.5 font-mono text-[10px] text-papel">
@@ -119,7 +119,7 @@ export function DashboardTop({ compact, live }: MockProps & { live: boolean }) {
               <div key={rotulo as string} className="rounded-2xl bg-papel p-3">
                 <I size={15} className="text-tinta/45" aria-hidden="true" />
                 <p className="mt-2 font-mono text-[20px] font-semibold leading-none tabular-nums">{valor as string}</p>
-                <p className="mt-1 text-[11px] text-tinta/55">{rotulo as string}</p>
+                <p className="mt-1 text-[11px] text-tinta/70">{rotulo as string}</p>
               </div>
             );
           })}
@@ -128,7 +128,7 @@ export function DashboardTop({ compact, live }: MockProps & { live: boolean }) {
         <div className={`grid min-h-0 flex-1 gap-3 ${compact ? "grid-cols-1 grid-rows-[minmax(0,1fr)_auto]" : "grid-cols-[1fr_1fr_1fr_236px]"}`}>
           {(compact ? [0] : [0, 1, 2]).map((coluna) => (
             <div key={coluna} className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-2xl bg-papel/70 p-2.5">
-              <p className="px-1 font-mono text-[10px] uppercase tracking-wider text-tinta/50">
+              <p className="px-1 font-mono text-[10px] uppercase tracking-wider text-tinta/70">
                 {compact ? "Últimos pedidos" : colunas[coluna]}
               </p>
               {pedidos
@@ -146,7 +146,7 @@ export function DashboardTop({ compact, live }: MockProps & { live: boolean }) {
           ))}
 
           <div className="flex flex-col gap-2 rounded-2xl bg-papel/70 p-2.5">
-            <p className="px-1 font-mono text-[10px] uppercase tracking-wider text-tinta/50">Mesas</p>
+            <p className="px-1 font-mono text-[10px] uppercase tracking-wider text-tinta/70">Mesas</p>
             <div className={`grid gap-1.5 ${compact ? "grid-cols-10" : "grid-cols-5"}`}>
               {mesas.map((mesa) => (
                 <div
@@ -159,7 +159,7 @@ export function DashboardTop({ compact, live }: MockProps & { live: boolean }) {
                 </div>
               ))}
             </div>
-            <div className="mt-1 flex gap-2 px-1 font-mono text-[9px] text-tinta/50">
+            <div className="mt-1 flex gap-2 px-1 font-mono text-[9px] text-tinta/70">
               <span>■ ocupada</span>
               <span className="text-urucum-texto">■ pedindo a conta</span>
             </div>

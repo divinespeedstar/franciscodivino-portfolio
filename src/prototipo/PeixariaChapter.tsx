@@ -241,6 +241,9 @@ export function PeixariaEstatica() {
           </li>
         ))}
       </ol>
+      <p className="mx-auto mt-6 max-w-[60ch] text-center font-mono text-[11px] leading-relaxed text-nevoa">
+        Interface ilustrativa baseada no sistema real; o número acima é o registrado no sistema.
+      </p>
       <div className="mt-10 flex justify-center">
         <a
           href={whatsappCom(MENSAGEM)}

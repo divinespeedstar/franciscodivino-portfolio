@@ -1,15 +1,11 @@
 import { MotionConfig } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Abertura } from "./Abertura";
-import { CapNumeros } from "./CapNumeros";
-import { CapReels } from "./CapReels";
-import { CapSistemas } from "./CapSistemas";
-import { CapSites } from "./CapSites";
-import { Capitulos } from "./Capitulos";
-import { MENU, WHATSAPP_SITE } from "./conteudo";
-import { PeixariaCapitulo } from "./PeixariaChapter";
-import { Rodape } from "./Rodape";
+import { MENU, ZAP } from "./conteudo";
+
+const Capitulos = lazy(() => import("./Capitulos"));
+const Rodape = lazy(() => import("./Capitulos").then((modulo) => ({ default: modulo.Rodape })));
 
 /* Direção "Feira Remix", v2: revista de trabalhos em capítulos, um gesto por
    capítulo, tudo com material real (procedência em reports/v2-inventario.md).
@@ -29,17 +25,16 @@ export default function Prototipo() {
         <main>
           <Abertura />
           {montado && (
-            <>
-              <PeixariaCapitulo />
-              <CapSites />
-              <CapSistemas />
-              <CapReels />
-              <CapNumeros />
+            <Suspense fallback={null}>
               <Capitulos />
-            </>
+            </Suspense>
           )}
         </main>
-        {montado && <Rodape />}
+        {montado && (
+          <Suspense fallback={null}>
+            <Rodape />
+          </Suspense>
+        )}
       </div>
     </MotionConfig>
   );
@@ -65,7 +60,7 @@ function Nav() {
           <span className="grid h-8 w-8 place-items-center rounded-full bg-tinta text-[13px] text-papel">FD</span>
           <span className="hidden text-[15px] sm:inline">Francisco Divino</span>
         </a>
-        <div className="hidden items-center gap-6 text-[14px] text-tinta/70 md:flex">
+        <div className="hidden items-center gap-6 text-[14px] text-tinta/70 lg:flex">
           {MENU.map((item) => (
             <a key={item.href} href={item.href} className="transition-colors hover:text-tinta">
               {item.rotulo}
@@ -73,7 +68,7 @@ function Nav() {
           ))}
         </div>
         <a
-          href={WHATSAPP_SITE}
+          href={ZAP.topo}
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-1.5 rounded-full bg-tinta px-4 py-2.5 text-[13px] font-semibold text-papel transition-transform active:scale-95 sm:text-[14px]"

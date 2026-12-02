@@ -16,7 +16,7 @@ Tudo o que entrou no site está em `public/v2/`, com a origem exata abaixo.
 | 06 Magic Food | `magic-food-studio/public/screenshots/` (3 JPG, 55–120 KB), `public/landing/hero/` (burger antes/depois + vídeo 8 s), `public/landing/scenarios/` (7 pares antes/depois), `public/dashboard/comercial-magico-preview.mp4` (11 s), `public/dashboard/agent-preview.mp4` (mascote, 8 s), `public/brand/` (mascotes). **Nenhuma captura da conversa do agente** (app com login). | Agente mostrado pelo número real + mascote, sem conversa inventada. |
 | 07 Pessoais | `arte/adesivos/` (folha-kit.png 1,25 MB, teste-estilo.png, `gerar.py`, `processar.py`, 16 prompts). `reels-lojas-locais/reels-estudio/` (Remotion 4 + R3F + ElevenLabs; scripts Seedance/Seedream). `top-cell/codigo-video/Showroom3D.tsx`. | Usados. |
 | 09 Stack | `package.json` e código: Remotion, three/@react-three/fiber, @elevenlabs/elevenlabs-js (reels-estudio); Seedance/Seedream (`scripts/mundo/`); Gemini/Nano Banana e gpt-image (funções do Magic Food); Supabase (Peixaria, Brasilmar, De'la Cruz, Villa Barbearia, Magic Food, Villa Cosméticos); Cloudflare Workers/wrangler (Villa Cosméticos, SK, Araújo); Vercel; Playwright; Python (pipeline de adesivos); ffmpeg. | Faixa feita só com isso. |
-| Sobre | Um retrato (`public/visuals/francisco-divino.jpg/.avif`). Instagram atrás de login (não raspado). Nos brutos não achei frame em que ele apareça (os personagens dos Reels da SK são o dono da loja). `fotos-instagram/` criada e vazia. | Retrato com 3 tratamentos. |
+| Sobre | Um retrato (`public/visuals/francisco-divino.jpg/.avif`). Instagram atrás de login (não raspado). Nos brutos procurei por nome de arquivo e olhei quadros dos Reels finais: não identifiquei o Francisco com certeza em nenhum (o protagonista do SK Mundo Aberto aparece como "Mauro" na legenda). `fotos-instagram/` criada e vazia. | Retrato com 3 tratamentos. |
 
 ## 2. Curadoria dos Reels (12 de 157)
 
@@ -58,7 +58,6 @@ Fora da curadoria e por quê:
 | site-sk-atacado | sk-store/research/shots/pc-sec-atacado.png | 1280×800 | 41 |
 | site-brasilmar-desktop | captura de https://brasilmar.vercel.app/ em 02/12/2026, 1440 px | 1280×3600 | 159 |
 | site-brasilmar-celular | idem, 390 px | 600×4200 | 128 |
-| sis-peixaria-acesso | captura de `peixariatemperoecia/dist` servido em localhost, `/login`, 1440 px | 1280×800 | 13 |
 | sis-peixaria-acompanhar | idem, `/acompanhar`, 390 px | 600×1298 | 20 |
 | sis-peixaria-cardapio-mesa | peixariatemperoecia/cardapio/2026-11-redesign/web/fa.jpg | 1400×939 | 168 |
 | sis-brasilmar-entrar | captura de https://brasilmar.vercel.app/shop (redireciona para entrar), 390 px | 600×1298 | 19 |
@@ -68,8 +67,6 @@ Fora da curadoria e por quê:
 | sis-villab-desktop | idem, 1440 px | 1280×880 | 34 |
 | mf-inicio-celular / mf-criar-foto-celular / mf-inicio-computador | magic-food-studio/public/screenshots/*.jpg | 600 / 1280 | 46 / 19 / 33 |
 | mf-burger-antes / -depois | magic-food-studio/public/landing/hero/burger-before.webp / burger-after.webp | 600×600 | 44 / 25 |
-| mf-cenario-{1,3,5}-antes / -depois | magic-food-studio/public/landing/scenarios/cenario-N-*.webp | 600 | 18–39 |
-| mf-mascote-conversa | magic-food-studio/public/brand/mascote-conversa.webp | 360 | 9 |
 | mf-comercial-pizza.mp4/.webp | magic-food-studio/public/dashboard/comercial-magico-preview.mp4 (0–8 s, 720 px, sem áudio) | 720×404 | 458 / 19 |
 | mf-foto-vira-video.mp4/.webp | magic-food-studio/public/landing/hero/burger-video.mp4 (recorte quadrado, 600 px) | 600×600 | 281 / 26 |
 | mf-mascote-agente.mp4/.webp | magic-food-studio/public/dashboard/agent-preview.mp4 (480 px) | 480 | 82 / 5 |

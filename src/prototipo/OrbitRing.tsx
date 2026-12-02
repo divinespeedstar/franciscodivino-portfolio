@@ -74,6 +74,22 @@ export function OrbitRing({ stage, animado }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stage]);
 
+  // Os adesivos do anel só baixam depois do "load": assim não disputam banda
+  // com a fonte do nome e a foto, que são o que a pessoa vê primeiro.
+  useEffect(() => {
+    const carregar = () =>
+      itemRefs.current.forEach((item) => {
+        const img = item?.querySelector("img");
+        if (img?.dataset.src && !img.getAttribute("src")) img.setAttribute("src", img.dataset.src);
+      });
+    if (document.readyState === "complete") {
+      carregar();
+      return;
+    }
+    window.addEventListener("load", carregar, { once: true });
+    return () => window.removeEventListener("load", carregar);
+  }, []);
+
   useAnimationFrame((_, delta) => {
     const s = state.current;
     if (!animado || !s.visible || document.hidden) return;
@@ -95,14 +111,12 @@ export function OrbitRing({ stage, animado }: Props) {
             style={{ opacity: 0 }}
           >
             <img
-              src={sticker.src}
+              data-src={sticker.src}
               alt=""
               width={180}
               height={180}
               decoding="async"
               draggable={false}
-              // Decoração: não disputa banda com a fonte e a foto do topo.
-              {...{ fetchpriority: "low" }}
             />
           </div>
         ))}
